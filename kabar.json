@@ -1,0 +1,21 @@
+{
+  "android": {
+    "versi": "2.3.5",
+    "kode": 78,
+    "ukuran": 44598796,
+    "sha256": "e4edca9b9b6ca1b2ac1d671c8fe98f7a558cd9424591efd103ed5685321c7f0d",
+    "catatan": "Profil siswa dengan foto.\nNomor WhatsApp wali dan menu Orang Tua.\nCari kelas, status siswa, dan salin jurnal ke kelas lain.\nKabar pembaruan lewat internet.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.5/APK-Guru-v2.3.5.apk",
+    "diunggah": "2026-12-22"
+  },
+  "windows": {
+    "versi": "2.3.5",
+    "kode": 78,
+    "ukuran": 19682797,
+    "sha256": "1c79379b5a3fac151c41c429c32326f422ab11ee4d1114782ad0f78674030fcb",
+    "catatan": "Profil siswa dengan foto.\nNomor WhatsApp wali dan menu Orang Tua.\nCari kelas, status siswa, dan salin jurnal ke kelas lain.\nKabar pembaruan lewat internet.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.5/Administrasi-Guru-Windows-v2.3.5.zip",
+    "diunggah": "2026-12-22"
+  },
+  "pengumuman": []
+}
