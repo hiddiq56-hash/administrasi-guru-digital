@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrasi Guru Digital</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#14202e;background:#f4f6f9}
+a{color:inherit;text-decoration:none}
+.lebar{max-width:1080px;margin:0 auto;padding:0 20px}
+.atas{background:#041629;color:#fff;position:relative;overflow:hidden}
+.atas:after{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:#0a2c4a}
+.nav{display:flex;align-items:center;gap:10px;padding:16px 0;position:relative;z-index:1}
+.logo{width:38px;height:38px;position:relative}.logo img{position:absolute;inset:0;width:100%;height:100%}
+.nav b{font-size:16px}.nav span{margin-left:auto;font-size:13px;opacity:.8}
+.hero{display:flex;gap:40px;align-items:center;padding:34px 0 54px;position:relative;z-index:1}
+.hero .kiri{flex:1}
+.hero h1{font-size:40px;line-height:1.15;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:#22c3c8}
+.hero p{font-size:16px;opacity:.85;margin:14px 0 24px;max-width:470px;line-height:1.55}
+.tombol{display:flex;gap:12px;flex-wrap:wrap}
+.tb{display:inline-block;padding:14px 20px;border-radius:12px;font-weight:700;font-size:15px;border-bottom:4px solid #0004}
+.tb small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+.toska{background:#00A9AE;color:#fff}
+.putih{background:#fff;color:#041629;border-bottom-color:#c6ced8}
+.garis{border:2px solid #ffffff66;color:#fff;border-bottom-width:4px}
+.ket{font-size:12.5px;opacity:.7;margin-top:14px}
+.hpbingkai{width:250px;height:520px;border-radius:30px;border:7px solid #1c2c3e;overflow:hidden;box-shadow:0 20px 50px #0008;flex:none;background:#fff}
+.hpbingkai img{width:100%;display:block}
+.bag{padding:52px 0}
+.bag h2{font-size:26px;margin-bottom:6px}
+.bag .sub{color:#5b6675;font-size:15px;margin-bottom:26px}
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lk{background:#fff;border-radius:16px;padding:18px;border:1px solid #e1e6ec}
+.lk .no{width:34px;height:34px;border-radius:10px;background:#041629;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.lk>b{font-size:16px;display:block;margin-bottom:6px}
+.lk p{font-size:13.5px;color:#4b5664;line-height:1.5}
+.layar{margin-top:14px;background:#eef1f5;border-radius:12px;padding:12px;font-size:12.5px}
+.dialog{background:#fff;border-radius:10px;padding:12px;box-shadow:0 2px 6px #0002}
+.dialog b{font-size:13px;margin:0 0 4px;display:block}.dialog .bt{text-align:right;color:#1a73e8;font-weight:700;margin-top:8px;font-size:12px}
+.fitur{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ft{background:#fff;border-radius:14px;padding:16px;border:1px solid #e1e6ec}
+.ft i{display:block;width:40px;height:40px;border-radius:10px;margin-bottom:10px;border-bottom:4px solid #0003}
+.ft b{font-size:14.5px}.ft p{font-size:12.8px;color:#5b6675;margin-top:4px;line-height:1.45}
+.galeri{display:flex;gap:14px;overflow-x:auto}
+.galeri img{width:180px;border-radius:16px;border:5px solid #1c2c3e;flex:none}
+.tanya{background:#fff;border-radius:14px;border:1px solid #e1e6ec}
+.tn{padding:15px 18px;border-top:1px solid #edf0f4}.tn:first-child{border-top:0}
+.tn b{font-size:14.5px}.tn p{font-size:13.5px;color:#4b5664;margin-top:5px;line-height:1.5}
+.kaki{background:#041629;color:#ffffffb0;font-size:12.5px;padding:22px 0;text-align:center;line-height:1.7}
+@media (max-width:700px){
+ .hero{flex-direction:column;padding:16px 0 36px}.hero h1{font-size:30px}.hpbingkai{display:none}
+ .tb{width:100%;text-align:center}.langkah,.fitur{grid-template-columns:1fr}.fitur{grid-template-columns:1fr 1fr}
+ .nav span{display:none}.bag{padding:36px 0}
+}
+</style></head><body>
+<div class="atas"><div class="lebar">
+ <div class="nav"><div class="logo"><img src="logo/logo_piksel.png"><img src="logo/logo_panah.png"><img src="logo/logo_d.png"></div><b>Administrasi Guru Digital</b><span>Versi 2.3.5 · 22 Desember 2026</span></div>
+ <div class="hero">
+  <div class="kiri">
+   <h1>Absen, jurnal, dan nilai<br><em>selesai di satu HP.</em></h1>
+   <p>Aplikasi administrasi untuk guru semua jenjang. Rekap PDF dan Excel siap cetak. Dapat digunakan tanpa koneksi internet.</p>
+   <div class="tombol">
+    <a class="tb toska" href="https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.5/APK-Guru-v2.3.5.apk">Pasang di HP Android<small>43 MB · Android 7 ke atas</small></a>
+    <a class="tb putih" href="https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.5/Administrasi-Guru-Windows-v2.3.5.zip">Unduh untuk Laptop<small>19 MB · Windows 10/11</small></a>
+   </div>
+   <div class="ket">Gratis. Data siswa tersimpan di HP Anda sendiri.</div>
+  </div>
+  <div class="hpbingkai"><img src="img/beranda.jpg"></div>
+ </div>
+</div></div>
+
+<div class="bag"><div class="lebar">
+ <h2>Cara memasang di HP</h2>
+ <div class="sub">Hanya sekali. Pembaruan berikutnya muncul sendiri di dalam aplikasi.</div>
+ <div class="langkah">
+  <div class="lk"><div class="no">1</div><b>Tekan Pasang di HP Android</b><p>File akan diunduh. Bila Chrome bertanya, pilih <b>Tetap unduh</b>.</p>
+   <div class="layar"><div class="dialog"><b>File ini mungkin berbahaya</b>Tetap unduh Administrasi-Guru.apk?<div class="bt">BATAL &nbsp; TETAP UNDUH</div></div></div></div>
+  <div class="lk"><div class="no">2</div><b>Izinkan dari Chrome</b><p>Hanya pertama kali. Ketuk <b>Setelan</b>, lalu nyalakan <b>Izinkan dari sumber ini</b>, lalu kembali.</p>
+   <div class="layar"><div class="dialog"><b>Izinkan dari sumber ini</b><span style="display:block;margin:-18px 0 0 auto;width:34px;height:18px;border-radius:9px;background:#1a73e8"></span></div></div></div>
+  <div class="lk"><div class="no">3</div><b>Tekan Pasang, lalu Buka</b><p>Pilih <b>Pakai sendiri tanpa sekolah</b>, tulis nama, dan aplikasi siap dipakai.</p>
+   <div class="layar"><div class="dialog"><b>Administrasi Guru Digital</b>Ingin memasang aplikasi ini?<div class="bt">BATAL &nbsp; PASANG</div></div></div></div>
+ </div>
+</div></div>
+
+<div class="bag" style="background:#fff"><div class="lebar">
+ <h2>Yang dapat dikerjakan</h2>
+ <div class="sub">Disusun dari kebutuhan guru di kelas.</div>
+ <div class="fitur">
+  <div class="ft"><i style="background:#1B7F45"></i><b>Absen cepat</b><p>Ketuk kotak siswa atau denah tempat duduk.</p></div>
+  <div class="ft"><i style="background:#2F62C8"></i><b>Jurnal mengajar</b><p>Pilih TP dan metode, salin ke kelas lain.</p></div>
+  <div class="ft"><i style="background:#CF3B30"></i><b>Nilai berbobot</b><p>Nilai akhir dihitung sendiri sesuai bobot.</p></div>
+  <div class="ft"><i style="background:#6C48BE"></i><b>Rekap siap cetak</b><p>PDF berkop sekolah dan Excel.</p></div>
+  <div class="ft"><i style="background:#1F7A64"></i><b>Guru kelas SD</b><p>Absen sekali untuk semua pelajaran.</p></div>
+  <div class="ft"><i style="background:#956600"></i><b>Alat kelas</b><p>Roda undian, bagi kelompok, pengatur waktu.</p></div>
+  <div class="ft"><i style="background:#45606E"></i><b>HP dan laptop</b><p>Selaraskan tanpa internet di Wi-Fi yang sama.</p></div>
+  <div class="ft"><i style="background:#9C620C"></i><b>Berkas Saya</b><p>Simpan perangkat ajar per mapel dan kelas.</p></div>
+ </div>
+ <div class="galeri" style="margin-top:30px">
+  <img src="img/absen.jpg"><img src="img/jurnal.jpg"><img src="img/nilai.jpg"><img src="img/rekap.jpg"><img src="img/roda.jpg">
+ </div>
+</div></div>
+
+<div class="bag"><div class="lebar">
+ <h2>Pertanyaan</h2><div class="sub">&nbsp;</div>
+ <div class="tanya">
+  <div class="tn"><b>Mengapa HP memberi peringatan saat memasang?</b><p>Aplikasi ini tidak berasal dari Play Store, sehingga Android selalu meminta izin. Aplikasi diunduh dari halaman resmi ini dan ditandatangani pembuatnya.</p></div>
+  <div class="tn"><b>Di mana data siswa disimpan?</b><p>Di HP atau laptop Anda sendiri. Data tidak dikirim ke pembuat aplikasi.</p></div>
+  <div class="tn"><b>Bagaimana bila ada versi baru?</b><p>Aplikasi memberi tahu di lonceng Pemberitahuan. Ketuk Unduh dan pasang; data tidak hilang.</p></div>
+  <div class="tn"><b>Apakah perlu internet?</b><p>Tidak. Internet hanya untuk mengunduh dan memeriksa versi baru.</p></div>
+ </div>
+</div></div>
+
+<div class="kaki">© 2026 Diqeast · Dibuat oleh Wahid A. Shodiq<br>Syarat Pakai · Kebijakan Privasi</div>
+</body></html>
