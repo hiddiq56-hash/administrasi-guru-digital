@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coba Administrasi Guru Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B2A3A}
+.halaman{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:20px}
+.samping{max-width:360px}
+.samping .merek{font-size:13px;letter-spacing:.08em;color:#4A5D70;font-weight:600}
+.samping h1{font-size:30px;line-height:1.2;margin:8px 0 14px;color:#0E3F73}
+.samping p{font-size:15px;line-height:1.55;color:#34465A;margin-bottom:12px}
+.langkah{margin:16px 0 18px;border-left:4px solid #1B5FA8;padding-left:14px}
+.langkah li{list-style:none;font-size:14.5px;line-height:1.5;margin-bottom:6px;color:#25384C}
+.langkah b{color:#0E3F73}
+.tombol{display:inline-block;font:inherit;font-size:15px;font-weight:600;padding:11px 20px;border:0;border-radius:10px;cursor:pointer}
+.utama{background:#1B5FA8;color:#fff;box-shadow:0 4px 0 #0E3F73}
+.utama:active{transform:translateY(3px);box-shadow:0 1px 0 #0E3F73}
+.garis{background:#fff;color:#0E3F73;border:2px solid #1B5FA8;margin-left:8px}
+.catatan{font-size:12.5px;color:#5A6B7C;margin-top:16px;line-height:1.5}
+.hp{position:relative;height:min(92vh,860px);aspect-ratio:1080/2400;background:#101820;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(14,63,115,.28)}
+.layar{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+.layar img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
+.titik{position:absolute;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.tampak .titik{outline:3px solid rgba(255,196,0,.95);outline-offset:-3px;animation:kedip 1.6s ease-in-out infinite}
+@keyframes kedip{0%,100%{background:rgba(255,196,0,.05)}50%{background:rgba(255,196,0,.30)}}
+.titik:active{background:rgba(27,95,168,.25)}
+.pesan{position:absolute;left:12px;right:12px;bottom:128px;background:#1B2A3A;color:#fff;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;text-align:center}
+.pesan.ada{opacity:1;transform:none}
+.pita{position:absolute;top:0;left:0;right:0;background:#FFC400;color:#2A2000;font-size:11.5px;font-weight:700;text-align:center;padding:3px 0;z-index:3;letter-spacing:.04em}
+@media(max-width:800px){
+ .halaman{flex-direction:column;gap:18px;padding:0}
+ .samping{max-width:none;padding:18px 18px 0;order:2}
+ .hp{order:1;height:auto;width:100%;max-width:440px;aspect-ratio:1080/2400;border-radius:0;padding:0;box-shadow:none}
+ .layar{border-radius:0}
+ .samping h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="halaman">
+  <div class="samping">
+    <div class="merek">DIQEAST</div>
+    <h1>Coba dulu aplikasinya, tanpa memasang apa pun</h1>
+    <p>Ini contoh tampilan <b>Administrasi Guru Digital</b> dengan data rekaan. Ketuk bagian layar yang berkedip kuning, seperti di HP sungguhan.</p>
+    <ul class="langkah">
+      <li><b>1.</b> Ketuk <b>Absen</b>, lalu <b>Simpan</b>.</li>
+      <li><b>2.</b> Isi <b>Jurnal</b> atau <b>Nilai</b> dari tab di atas.</li>
+      <li><b>3.</b> Kembali ke Beranda, ketuk <b>Alat Kelas</b>, lalu putar roda undian.</li>
+      <li><b>4.</b> Lihat juga Rekap, Daftar Siswa, Berkas Saya, dan Jadwal.</li>
+    </ul>
+    <button class="tombol utama" id="unduh" type="button">Unduh aplikasi</button>
+    <button class="tombol garis" id="saklar" type="button">Sembunyikan kedipan</button>
+    <p class="catatan">Hanya contoh. Tidak ada yang disimpan, dan tidak memakai data siswa sungguhan. Aplikasi lengkap bekerja tanpa internet, dan tersedia untuk HP, tablet, dan laptop Windows.</p>
+  </div>
+  <div class="hp">
+    <div class="layar tampak" id="layar">
+      <div class="pita">CONTOH TAMPILAN</div>
+      <img id="gambar" alt="Tampilan aplikasi">
+      <div id="titik"></div>
+      <div class="pesan" id="pesan"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var W=1080,H=2400;
+  var SIS=[[200,2290,150,110,'@kembali'],[465,2290,150,110,'beranda']];
+  var MENU=[[40,2125,150,140,'kelas'],[250,2125,150,140,'jadwal'],[450,2060,180,200,'beranda'],[690,2125,140,140,'pesan'],[900,2125,140,140,'saya']];
+  var BACK=[[30,150,120,120,'@kembali']];
+  function gabung(){var r=[];for(var i=0;i<arguments.length;i++)r=r.concat(arguments[i]);return r;}
+  var L={
+    beranda:gabung([[80,595,725,115,'absen'],[80,905,200,200,'absen'],[320,905,200,200,'jurnal'],[560,905,200,200,'nilai'],[800,905,200,200,'rekap'],
+      [80,1155,200,200,'siswa'],[320,1155,200,200,'kelas'],[560,1155,200,200,'roda'],[80,1400,200,200,'berkas'],[320,1400,200,200,'pengingat'],[560,1400,200,200,'persiapan']],MENU,SIS),
+    kelas:gabung([[80,760,215,185,'absen'],[315,760,215,185,'jurnal'],[550,760,215,185,'nilai'],[785,760,215,185,'rekap'],[775,1298,235,115,'jurnal']],MENU,SIS),
+    absen:gabung(BACK,[[300,357,250,100,'jurnal'],[560,357,240,100,'nilai'],[220,2105,820,145,'jurnal','Tersimpan. Aplikasi lanjut ke Jurnal.']],SIS),
+    jurnal:gabung(BACK,[[42,357,250,100,'absen'],[560,357,240,100,'nilai'],[30,2110,1020,140,'kelas','Jurnal tersimpan.']],SIS),
+    nilai:gabung(BACK,[[42,357,250,100,'absen'],[300,357,250,100,'jurnal'],[40,2105,1000,145,'kelas','Nilai tersimpan.']],SIS),
+    rekap:gabung(BACK,SIS),
+    siswa:gabung(BACK,SIS),
+    berkas:gabung(BACK,SIS),
+    pengingat:gabung(BACK,SIS),
+    persiapan:gabung(BACK,SIS),
+    roda:gabung(BACK,[[30,2100,1020,145,'@putar'],[150,580,780,780,'@putar']],SIS),
+    'roda-putar':SIS,
+    'roda-hasil':gabung(BACK,[[30,2100,1020,145,'@putar']],SIS),
+    jadwal:gabung(MENU,SIS),
+    pesan:gabung(MENU,SIS),
+    saya:gabung(MENU,SIS)
+  };
+  var BASIS='img/';
+  var gambar=document.getElementById('gambar'),wadah=document.getElementById('titik'),
+      layar=document.getElementById('layar'),pesan=document.getElementById('pesan');
+  var riwayat=[],kini='beranda',timer=null,timerPesan=null;
+  Object.keys(L).forEach(function(k){var i=new Image();i.src=BASIS+k+'.jpg';});
+
+  function tampilPesan(t){
+    pesan.textContent=t;pesan.classList.add('ada');
+    clearTimeout(timerPesan);timerPesan=setTimeout(function(){pesan.classList.remove('ada');},2200);
+  }
+  function gambarLayar(id){
+    kini=id;gambar.src=BASIS+id+'.jpg';wadah.innerHTML='';
+    L[id].forEach(function(s){
+      var d=document.createElement('div');d.className='titik';
+      d.style.left=(s[0]/W*100)+'%';d.style.top=(s[1]/H*100)+'%';
+      d.style.width=(s[2]/W*100)+'%';d.style.height=(s[3]/H*100)+'%';
+      d.addEventListener('click',function(e){e.stopPropagation();ketuk(s);});
+      wadah.appendChild(d);
+    });
+  }
+  function pergi(id,catat){
+    clearTimeout(timer);
+    if(catat!==false&&id!==kini)riwayat.push(kini);
+    if(id==='beranda')riwayat=[];
+    gambarLayar(id);
+  }
+  function putar(){
+    gambarLayar('roda-putar');
+    timer=setTimeout(function(){gambarLayar('roda-hasil');},1800);
+  }
+  function ketuk(s){
+    var t=s[4];
+    if(s[5])tampilPesan(s[5]);
+    if(t==='@kembali'){
+      if(kini==='roda-hasil'||kini==='roda-putar'){riwayat=riwayat.filter(function(x){return x.indexOf('roda')!==0;});}
+      var b=riwayat.pop();pergi(b||'beranda',false);return;
+    }
+    if(t==='@putar'){if(kini==='roda'){riwayat.push('roda');}putar();return;}
+    pergi(t);
+  }
+  layar.addEventListener('click',function(){tampilPesan('Bagian ini hanya contoh. Ketuk area yang berkedip kuning.');});
+  document.getElementById('saklar').addEventListener('click',function(){
+    var t=layar.classList.toggle('tampak');
+    this.textContent=t?'Sembunyikan kedipan':'Tunjukkan area ketuk';
+  });
+  document.getElementById('unduh').addEventListener('click',function(){
+    location.href='../';
+  });
+  gambarLayar('beranda');
+})();
+</script>
+</body>
+</html>
