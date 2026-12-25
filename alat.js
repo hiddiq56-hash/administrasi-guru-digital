@@ -1,0 +1,121 @@
+/* DAFTAR ALAT DAN PERAN. Menu atas, halaman depan, pencarian, halaman tiap alat, dan kaki halaman dibuat dari berkas ini.
+
+   Menambah alat   : salin satu blok { ... } di bagian "alat", ganti isinya, simpan.
+   Menambah peran  : tambah satu baris di bagian "peran", lalu tulis id-nya pada alat yang sesuai.
+   status "siap"   : tombol Buka muncul dan memakai alamat di "buka".
+   status "nanti"  : tertulis Sedang Disiapkan, halaman keterangannya tetap dapat dibaca.
+   ikon            : nama berkas di img/ikon (tanpa .png).   latar : warna muda di belakang ikon. */
+window.PORTAL = {
+
+  peran: [
+    { id: 'guru',      nama: 'Guru',              ikon: 'graduation_cap', ket: 'Mengajar, menilai, dan menyusun perangkat ajar.' },
+    { id: 'wali',      nama: 'Wali Kelas',        ikon: 'backpack', ket: 'Memantau kehadiran dan catatan satu kelas.' },
+    { id: 'operator',  nama: 'Operator Sekolah',  ikon: 'laptop', ket: 'Mengelola data siswa dan layanan sekolah.' },
+    { id: 'kurikulum', nama: 'Wakasek Kurikulum', ikon: 'spiral_calendar', ket: 'Menyiapkan perangkat ajar dan program sekolah.' },
+    { id: 'kesiswaan', nama: 'Wakasek Kesiswaan', ikon: 'megaphone', ket: 'Kehadiran, kepramukaan, dan kegiatan siswa.' },
+    { id: 'sarana',    nama: 'Wakasek Sarana',    ikon: 'toolbox', ket: 'Mencatat barang, ruangan, dan kondisi gedung.' },
+    { id: 'pustaka',   nama: 'Pustakawan',        ikon: 'blue_book', ket: 'Melayani buku dan peminjaman.' }
+  ],
+
+  alat: [
+    {
+      id: 'administrasi', kerja: 'Mengabsen dan Menilai', nama: 'Administrasi Guru', jenis: 'Aplikasi', status: 'siap', ikon: 'clipboard', latar: '#BFE2FF',
+      peran: ['guru', 'wali'],
+      ket: 'Absen, jurnal, dan nilai dicatat di HP saat mengajar.',
+      bisa: ['Absen cukup dengan mengetuk nama', 'Nilai akhir dihitung otomatis', 'Rekap PDF dan Excel'],
+      perangkat: 'HP dan laptop', internet: 'Sesekali', hasil: 'PDF, Excel',
+      utama: 'hp', halaman: 'administrasi.html', cari: 'absensi presensi kehadiran jurnal rapor siswa android'
+    },
+    {
+      id: 'generator-soal', kerja: 'Membuat Soal', nama: 'Generator Soal', jenis: 'Generator', status: 'nanti', ikon: 'memo', latar: '#FFE291',
+      peran: ['guru', 'kurikulum'],
+      ket: 'Naskah soal lengkap dengan kisi-kisi dan pembahasan.',
+      bisa: ['Naskah soal dan paket B', 'Kunci dan pembahasan', 'Kisi-kisi dan kartu soal', 'Lembar jawaban'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Word', cari: 'ujian asas asts ulangan bank soal'
+    },
+    {
+      id: 'generator-prompt', kerja: 'Menyiapkan LKPD dan Slide', nama: 'Prompt Perangkat', jenis: 'Generator', status: 'nanti', ikon: 'light_bulb', latar: '#D8CCFF',
+      peran: ['guru'],
+      ket: 'Perintah siap salin untuk membuat LKPD, soal, dan slide.',
+      bisa: ['LKPD praktik dan bahan ajar', 'Bank soal', 'Slide presentasi dan naskah video', 'Permainan belajar'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Teks siap salin', cari: 'chatgpt gemini ai lkpd video game slide'
+    },
+    {
+      id: 'modul-ajar', kerja: 'Menyusun Modul Ajar', nama: 'Modul Ajar', jenis: 'Generator', status: 'siap', ikon: 'open_book', latar: '#B5EFD0',
+      peran: ['guru', 'kurikulum'],
+      ket: 'Pilih materi, lalu unduh modul ajar dalam Word.',
+      bisa: ['LKPD, asesmen, dan rubrik', 'Prota, Promes, dan kalender', 'Enam jenjang, SD sampai MA'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Word',
+      utama: 'laptop', halaman: 'modul-ajar.html', cari: 'rpp atp cp tp kbc madrasah merdeka prota promes kalender'
+    },
+    {
+      id: 'kumpul-tugas', kerja: 'Mengumpulkan Tugas', nama: 'Kumpul Tugas', jenis: 'Aplikasi', status: 'nanti', ikon: 'inbox_tray', latar: '#FFC7D6',
+      peran: ['guru'],
+      ket: 'Siswa mengirim foto atau berkas tugas dari HP.',
+      bisa: ['Materi per kelas', 'Tugas dikirim dengan nama dan PIN', 'Rekap sudah dan belum mengumpulkan', 'Nilai dan komentar'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Rekap CSV', cari: 'tugas daring pengumpulan pr materi'
+    },
+    {
+      id: 'kokurikuler', kerja: 'Menyusun Kokurikuler', nama: 'Modul Kokurikuler', jenis: 'Generator', status: 'nanti', ikon: 'puzzle_piece', latar: '#FFCFB0',
+      peran: ['kurikulum', 'guru'],
+      ket: 'Rencana kegiatan kokurikuler sesuai panduan.',
+      bisa: ['Lintas disiplin ilmu', 'Tujuh Kebiasaan Anak Indonesia Hebat', 'Bentuk kegiatan lainnya'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Word', cari: 'p5 projek g7kaih kebiasaan'
+    },
+    {
+      id: 'prompt-modul', kerja: 'Mengunduh Format Modul', nama: 'Prompt Modul Ajar', jenis: 'Berkas', status: 'nanti', ikon: 'open_file_folder', latar: '#BFE2FF',
+      peran: ['guru', 'kurikulum'],
+      ket: 'Berkas perintah untuk enam jenjang, tinggal diisi.',
+      bisa: ['SD, SMP, dan SMA', 'MI, MTs, dan MA', 'Disertai satu contoh terisi'],
+      perangkat: 'Laptop', internet: 'Saat mengunduh', hasil: 'Berkas Word', cari: 'unduhan format template chatgpt gemini'
+    },
+    {
+      id: 'absensi-siswa', kerja: 'Memindai Kehadiran', nama: 'Absensi Siswa', jenis: 'Aplikasi', status: 'nanti', ikon: 'identification_card', latar: '#FFE291',
+      peran: ['operator', 'kesiswaan', 'wali'],
+      ket: 'Kartu dipindai saat siswa datang dan pulang.',
+      bisa: ['Pindai dengan kamera atau alat pemindai', 'Izin pulang karena sakit atau keperluan', 'Halaman khusus orang tua', 'Rekap harian dan cetak kartu'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Rekap, kartu', cari: 'barcode qr nisn gerbang presensi kehadiran orang tua'
+    },
+    {
+      id: 'cari-siswa', kerja: 'Mencari Data Siswa', nama: 'Cari Siswa Dapodik', jenis: 'Berkas', status: 'nanti', ikon: 'magnifying_glass_tilted_left', latar: '#B5EFD0',
+      peran: ['operator'],
+      ket: 'Data siswa dicari langsung dari Excel ekspor Dapodik.',
+      bisa: ['Membaca berkas Excel Dapodik', 'Tanpa internet dan tanpa memasang', 'Data tetap di komputer Anda'],
+      perangkat: 'Laptop', internet: 'Tidak perlu', hasil: 'Data siswa', cari: 'nisn nik peserta didik excel pencarian'
+    },
+    {
+      id: 'inventaris', kerja: 'Mencatat Barang', nama: 'Inventaris Sekolah', jenis: 'Aplikasi', status: 'nanti', ikon: 'package', latar: '#B2EAF0',
+      peran: ['sarana', 'operator'],
+      ket: 'Barang, peminjaman, dan kondisi gedung tercatat rapi.',
+      bisa: ['Label QR untuk setiap barang', 'Peminjaman dan pengembalian', 'Pemeriksaan stok', 'Nilai kerusakan gedung'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'PDF, Excel', cari: 'barang aset sarpras gedung ruangan qr pinjam'
+    },
+    {
+      id: 'ambalan', kerja: 'Mengurus Pramuka', nama: 'Administrasi Ambalan', jenis: 'Aplikasi', status: 'nanti', ikon: 'tent', latar: '#D8CCFF',
+      peran: ['kesiswaan'],
+      ket: 'Anggota, kegiatan, surat, dan kas Pramuka.',
+      bisa: ['Data anggota dan sangga', 'Absensi dan kegiatan', 'Surat, arsip, dan inventaris', 'Kas ambalan'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Laporan', cari: 'pramuka gudep pembina ekstrakurikuler'
+    },
+    {
+      id: 'lomba', kerja: 'Mencetak Sertifikat', nama: 'Lomba dan Sertifikat', jenis: 'Aplikasi', status: 'nanti', ikon: 'trophy', latar: '#FFC7D6',
+      peran: ['kesiswaan'],
+      ket: 'Pendaftaran peserta sampai sertifikat siap cetak.',
+      bisa: ['Formulir pendaftaran', 'Pemeriksaan nama peserta', 'Sertifikat PDF per peserta'],
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'PDF', cari: 'panitia kegiatan formulir piagam lkbb'
+    },
+    {
+      id: 'perpustakaan', kerja: 'Meminjamkan Buku', nama: 'Perpustakaan', jenis: 'Aplikasi', status: 'nanti', ikon: 'books', latar: '#FFCFB0',
+      peran: ['pustaka'],
+      ket: 'Buku, anggota, dan peminjaman dalam satu tempat.',
+      bisa: ['Data buku', 'Data anggota', 'Peminjaman dan pengembalian'],
+      perangkat: 'Laptop', internet: 'Jaringan sekolah', hasil: 'Laporan', cari: 'buku pinjam literasi anggota'
+    }
+  ],
+
+  kabar: [
+    { tanggal: '2026-12-25', alat: 'modul-ajar',   isi: 'Nomor dan letak tanda tangan di Word dirapikan.' },
+    { tanggal: '2026-12-24', alat: 'modul-ajar',   isi: 'Pilihan taksonomi Bloom dan SOLO ditambahkan.' },
+    { tanggal: '2026-12-24', alat: 'administrasi', isi: 'Versi 2.14 selesai. Demo dapat dicoba di browser.' }
+  ]
+};
