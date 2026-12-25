@@ -1,20 +1,20 @@
 {
   "android": {
-    "versi": "2.14.3",
-    "kode": 101,
-    "ukuran": 43024728,
-    "sha256": "235000b2e818a12f2a48396445fa9a6449b4017dd0ac10b7950a083457912729",
-    "catatan": "Aplikasi memerlukan kode pemakaian dari pengelola.\nOlah Nilai, Format Cetak, dan Wali Kelas.\nRekap semua kelas dalam satu berkas dan pengingat mengajar.\nData dapat dipindahkan ke perangkat baru tanpa mengisi formulir.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.14.3/APK-Guru-v2.14.3.apk",
+    "versi": "2.15.0",
+    "kode": 102,
+    "ukuran": 43129916,
+    "sha256": "36a38d6d4e4ba414fc1ce29b978a4ba9c2bf0b3a5e33e20c4d5aad99689fcdc3",
+    "catatan": "Aplikasi dapat dicoba dengan data contoh, tanpa kode dan tanpa internet.\nHasil cetak dari data contoh bertulisan CONTOH.\nData Anda tidak berubah. Untuk mencatat siswa sendiri tetap diperlukan kode pemakaian.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.15.0/APK-Guru-v2.15.0.apk",
     "diunggah": "2026-12-25"
   },
   "windows": {
-    "versi": "2.14.3",
-    "kode": 101,
-    "ukuran": 19187593,
-    "sha256": "d2edbd2bec6cd27b124fbd744f252920caa0ac66d8abcc4a47515ce013ecb14b",
-    "catatan": "Aplikasi memerlukan kode pemakaian dari pengelola.\nOlah Nilai, Format Cetak, dan Wali Kelas.\nRekap semua kelas dalam satu berkas dan pengingat mengajar.\nData dapat dipindahkan ke perangkat baru tanpa mengisi formulir.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.14.3/Administrasi-Guru-Windows-v2.14.3.zip",
+    "versi": "2.15.0",
+    "kode": 102,
+    "ukuran": 19217607,
+    "sha256": "3dad18424de049cd08b4fdf6fb500ef1167f7e9e6d61620cb8c3589a91df29b6",
+    "catatan": "Aplikasi dapat dicoba dengan data contoh, tanpa kode dan tanpa internet.\nHasil cetak dari data contoh bertulisan CONTOH.\nData Anda tidak berubah. Untuk mencatat siswa sendiri tetap diperlukan kode pemakaian.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.15.0/Administrasi-Guru-Windows-v2.15.0.zip",
     "diunggah": "2026-12-25"
   },
   "pengumuman": []
