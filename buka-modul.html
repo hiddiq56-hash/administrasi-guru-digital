@@ -2,12 +2,16 @@
 <title>Generator Modul Ajar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}body{font-family:Poppins,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
-.kembali{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 16px 10px 11px;background:#fff;color:#1F2430;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 0 0 1px #E6E9EF,0 10px 26px -6px #18203859}
-.kembali.pergi{display:none}
-@media (max-width:860px){.kembali{display:none}}
-.kembali svg{width:16px;height:16px}.kembali:focus-visible{outline:3px solid #2F8BFF;outline-offset:2px}
-#muat-logo{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.95);transition:opacity .25s ease}
+iframe{position:fixed;left:0;top:48px;width:100%;height:calc(100vh - 48px);height:calc(100dvh - 48px);border:0;display:block}
+.bilah{position:fixed;left:0;right:0;top:0;z-index:41;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;background:#fff;color:#1F2430;font-size:14.5px;box-shadow:0 1px 0 #E6E9EF,0 4px 14px #18203814}
+.bilah>a,.bilah button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}.bilah>a:hover,.bilah button:hover,.buka .bilah button{color:#DB1A35}.bilah a:focus-visible,.bilah button:focus-visible{outline:3px solid #2F8BFF;outline-offset:-3px}
+.bilah svg{width:18px;height:18px;flex:none}.bilah p{flex:1;min-width:0;text-align:center;font-weight:700;white-space:nowrap}.bilah b{padding:2px 10px;border-radius:7px;background:var(--p,#EEF1F6);color:#1F2430;font-weight:700}.bilah button svg{width:16px;height:16px;transition:transform .2s}.buka .bilah button svg{transform:rotate(180deg)}
+.pilih{position:relative}.daftar{display:none;position:absolute;right:0;top:46px;width:324px;max-width:calc(100vw - 8px);padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E6E9EF,0 22px 48px -10px #18203847}.buka .daftar{display:block}
+.daftar small{display:block;padding:6px 10px 6px;font-size:14px;font-weight:700;color:#1F2430}.daftar small:not(:first-child){margin-top:8px;padding-top:14px;border-top:1px solid #E6E9EF}.daftar a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;border-radius:10px;color:inherit;font-weight:500;font-size:14px;line-height:1.3;white-space:nowrap;text-decoration:none}.daftar a:hover{background:#F6F8FB}.daftar a b{min-width:54px;text-align:center}.daftar a[aria-current]{background:#FFEDF0;font-weight:600}.daftar a[aria-current]{color:#C2132C}
+.tirai{display:none;position:fixed;inset:48px 0 0;z-index:41}.buka .tirai{display:block}
+@media(max-width:480px){.bilah{padding:0 4px;gap:0;font-size:13.5px}.bilah button{padding:0 8px;gap:5px}.bilah button span{display:none}.daftar{right:0}}
+@media(max-width:350px){.bilah{font-size:12.5px}.bilah>a{padding:0 6px;gap:3px}}
+#muat-logo{position:fixed;inset:48px 0 0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.95);transition:opacity .25s ease}
 #muat-logo.on,#muat-logo.keluar{display:flex}
 #muat-logo.keluar{opacity:0}
 #muat-logo .ml-kotak{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px;max-width:320px;text-align:center}
@@ -22,7 +26,8 @@ iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;disp
 @keyframes mlDenyut{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
 </style></head><body>
 <iframe id="bingkai" title="Generator Modul Ajar" allow="clipboard-write; clipboard-read; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<a class="kembali" id="kembali" href="modul-ajar.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4 6 10l6 6"/></svg>Kembali</a>
+<div class="tirai" id="tirai"></div>
+<nav class="bilah" aria-label="Menu Portal"><a href="index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg>Beranda</a><p>Generator Modul Ajar</p><div class="pilih"><button type="button" id="ganti" aria-expanded="false" aria-controls="daftar"><span>Jenjang</span><b id="jenjang"></b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500l5 5 5-5"/></svg></button><div class="daftar" id="daftar"></div></div></nav>
 <script>
 /* ============ LOADING LOGO (cincin persen mengelilingi logo) ============ */
 var MUAT = { el: null, aktif: null, logo: '' };
@@ -96,10 +101,29 @@ var SISTEM = {
   MTs: ['AKfycbz6wbZVw99LHNSYSO8Kouk2trg8T_XN5KZBuIk9IbzEmIY6v2mJJtoB8r7g7tOvw2Pe', '#00632F'],
   MA: ['AKfycbydng7OSHwwBIijgl9m3co2mXalZTO3CByfWt44yZJDpbYpQA840a3A7doyVpMAuqCx', '#00632F']
 };
+var WARNA = { SD: '#FFC7D6', SMP: '#BFE2FF', SMA: '#D8CCFF', MI: '#FFE291', MTs: '#B5EFD0', MA: '#B2EAF0' };
+var NAMA = { SD: 'Sekolah Dasar', SMP: 'Sekolah Menengah Pertama', SMA: 'Sekolah Menengah Atas', MI: 'Madrasah Ibtidaiyah', MTs: 'Madrasah Tsanawiyah', MA: 'Madrasah Aliyah' };
+/* Menu pilihan jenjang. Halaman dibuka ulang, sehingga peringatan aplikasi tetap muncul bila modul sedang disusun */
+function menuJenjang(ya) { document.body.classList.toggle('buka', ya); document.getElementById('ganti').setAttribute('aria-expanded', String(ya)); }
+function susunPilihan(kini) {
+  var satu = function (k) { return '<a href="buka-modul.html?' + k + '#' + k + '"' + (k === kini ? ' aria-current="page"' : '') + '><b style="--p:' + WARNA[k] + '">' + k + '</b>' + NAMA[k] + '</a>'; };
+  document.getElementById('daftar').innerHTML = '<small>Kurikulum Merdeka</small>' + ['SD', 'SMP', 'SMA'].map(satu).join('') + '<small>Kurikulum Berbasis Cinta</small>' + ['MI', 'MTs', 'MA'].map(satu).join('');
+}
+document.getElementById('ganti').onclick = function () { menuJenjang(!document.body.classList.contains('buka')); };
+document.getElementById('tirai').onclick = function () { menuJenjang(false); };
+document.getElementById('daftar').onclick = function (e) {
+  var a = e.target.closest('a'); if (!a) return; e.preventDefault(); menuJenjang(false);
+  if (!a.hasAttribute('aria-current')) location.replace(a.href);
+};
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuJenjang(false); });
+window.addEventListener('blur', function () { menuJenjang(false); });
 function buka() {
   var j = location.hash.slice(1), s = Object.prototype.hasOwnProperty.call(SISTEM, j) && SISTEM[j];
   if (!s) { location.replace('modul-ajar.html'); return; }
   document.title = 'Generator Modul Ajar ' + j;
+  document.getElementById('jenjang').textContent = j;
+  document.documentElement.style.setProperty('--p', WARNA[j]);
+  susunPilihan(j);
   document.documentElement.style.setProperty('--warna-muat', s[1]);
   MUAT.logo = 'img/modul/logo.png';
   var L = mulaiMuat('Membuka Generator Modul Ajar ' + j, { kunci: 'sistem_' + j, kira: 5000, segera: true }), b = document.getElementById('bingkai');
@@ -113,8 +137,12 @@ function buka() {
   };
   b.src = 'https://script.google.com/macros/s/' + s[0] + '/exec';
 }
-/* Tombol kembali hanya tampil sampai guru mulai bekerja, supaya tidak menutupi menu aplikasi */
-window.addEventListener('blur', function () { if (document.activeElement === document.getElementById('bingkai')) document.getElementById('kembali').className = 'kembali pergi'; });
 window.addEventListener('hashchange', buka);
+/* Tombol Keluar di dalam aplikasi meminta halaman ini membuka ulang bingkainya, sehingga halaman NIP muncul kembali */
+window.addEventListener('message', function (e) {
+  if (e.data === 'diqeast:buka-ulang' && /^https:[/][/][a-z0-9-]+-script[.]googleusercontent[.]com$/.test(e.origin)) buka();
+});
+/* Bila peramban memulihkan halaman ini dari ingatannya (tombol Kembali atau Maju), aplikasi dibuka ulang supaya NIP diminta lagi */
+window.addEventListener('pageshow', function (e) { if (e.persisted) buka(); });
 buka();
 </script></body></html>
