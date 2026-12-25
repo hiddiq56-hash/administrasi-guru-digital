@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Soal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}body{font-family:Poppins,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;overflow:hidden}
+iframe{position:fixed;left:0;top:48px;width:100%;height:calc(100vh - 48px);height:calc(100dvh - 48px);border:0;display:block}
+.bilah{position:fixed;left:0;right:0;top:0;z-index:41;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;background:#fff;color:#1F2430;font-size:14.5px;box-shadow:0 1px 0 #E6E9EF,0 4px 14px #18203814}
+.bilah>a,.bilah button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}.bilah>a:hover,.bilah button:hover,.buka .bilah button{color:#DB1A35}.bilah a:focus-visible,.bilah button:focus-visible{outline:3px solid #2F8BFF;outline-offset:-3px}
+.bilah svg{width:18px;height:18px;flex:none}.bilah p{flex:1;min-width:0;text-align:center;font-weight:700;white-space:nowrap}.bilah b{padding:2px 10px;border-radius:7px;background:var(--p,#EEF1F6);color:#1F2430;font-weight:700}.bilah button svg{width:16px;height:16px;transition:transform .2s}.buka .bilah button svg{transform:rotate(180deg)}
+.khusus{padding:0 10px;font-weight:600;white-space:nowrap}.khusus b{margin-left:3px}
+@media(max-width:480px){.bilah{padding:0 4px;gap:0;font-size:13.5px}.bilah button{padding:0 8px;gap:5px}.khusus>span{display:none}}
+@media(max-width:350px){.bilah{font-size:12.5px}.bilah>a{padding:0 6px;gap:3px}}
+#muat-logo{position:fixed;inset:48px 0 0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.95);transition:opacity .25s ease}
+#muat-logo.on,#muat-logo.keluar{display:flex}
+#muat-logo.keluar{opacity:0}
+#muat-logo .ml-kotak{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px;max-width:320px;text-align:center}
+#muat-logo .ml-cincin{position:relative;width:118px;height:118px}
+#muat-logo svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+#muat-logo circle{fill:none;stroke-width:6}
+#muat-logo .ml-jalur{stroke:#e6ebe9}
+#muat-logo .ml-isi{stroke:var(--warna-muat,#0F4A3C);stroke-linecap:round;stroke-dasharray:339.29;stroke-dashoffset:339.29;transition:stroke-dashoffset .25s ease}
+#muat-logo img{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;object-fit:contain;animation:mlDenyut 1.6s ease-in-out infinite}
+#muat-logo .ml-persen{font-size:20px;font-weight:700;color:#1b2420;font-variant-numeric:tabular-nums;font-family:inherit}
+#muat-logo .ml-label{font-size:14px;color:#5a6762;font-family:inherit}
+@keyframes mlDenyut{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
+</style></head><body>
+<iframe id="bingkai" title="Generator Soal" allow="clipboard-write; clipboard-read; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<nav class="bilah" aria-label="Menu Portal"><a href="index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg>Beranda</a><p>Generator Soal</p><span class="khusus"><span>Khusus </span><b>SMA</b></span></nav>
+<script>
+/* ============ LOADING LOGO (cincin persen mengelilingi logo) ============ */
+var MUAT = { el: null, aktif: null, logo: '' };
+function muatLogoSrc() {
+  if (MUAT.logo) return MUAT.logo;
+  var i = document.querySelector('#muat-logo img[src^="data:"], .brand-logo, #lp-logo');
+  MUAT.logo = i ? (i.getAttribute('src') || '') : '';
+  if (MUAT.logo) document.documentElement.style.setProperty('--logo-muat', 'url("' + MUAT.logo + '")');
+  return MUAT.logo;
+}
+function muatBangun() {
+  if (MUAT.el) return MUAT.el;
+  var d = document.getElementById('muat-logo');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'muat-logo'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+    d.innerHTML = '<div class="ml-kotak"><div class="ml-cincin"><svg viewBox="0 0 120 120"><circle class="ml-jalur" cx="60" cy="60" r="54"/><circle class="ml-isi" cx="60" cy="60" r="54"/></svg><img alt=""/></div><b class="ml-persen">0%</b><span class="ml-label"></span></div>';
+    document.body.appendChild(d);
+  }
+  MUAT.el = d; return d;
+}
+function muatDurasi(k, bawaan) { try { var v = parseFloat(localStorage.getItem('muat_' + k)); return v > 0 ? v : bawaan; } catch (e) { return bawaan; } }
+function muatCatat(k, ms) { try { var lama = muatDurasi(k, 0); localStorage.setItem('muat_' + k, String(lama ? Math.round(lama * 0.6 + ms * 0.4) : ms)); } catch (e) {} }
+function mulaiMuat(label, opsi) {
+  opsi = opsi || {};
+  var lanjut = !!(MUAT.aktif && MUAT.aktif._tampil());
+  if (MUAT.aktif) MUAT.aktif._tutup('ganti');
+  var kunci = opsi.kunci || 'umum', tau = muatDurasi(kunci, opsi.kira || 4000), t0 = Date.now();
+  var pct = 0, manual = false, tampil = false, selesai = false, h = {};
+  function gambarP() {
+    if (!MUAT.el || !tampil) return;
+    MUAT.el.querySelector('.ml-isi').style.strokeDashoffset = String(339.29 * (1 - pct / 100));
+    MUAT.el.querySelector('.ml-persen').textContent = Math.round(pct) + '%';
+  }
+  function munculkan() {
+    if (tampil || selesai) return; tampil = true;
+    var d = muatBangun(), img = d.querySelector('img');
+    if (!img.getAttribute('src')) img.setAttribute('src', muatLogoSrc());
+    d.querySelector('.ml-label').textContent = label || 'Memuat…';
+    d.className = 'on'; gambarP();
+  }
+  var tunda = (opsi.segera || lanjut) ? (munculkan(), null) : setTimeout(munculkan, 200);
+  var detak = setInterval(function () {
+    if (manual || selesai) return;
+    var t = (Date.now() - t0) / tau; pct = Math.min(90, 90 * (1 - Math.exp(-2.2 * t))); gambarP();
+  }, 100);
+  h._tampil = function () { return tampil && !selesai; };
+  h.set = function (p, lbl) { manual = true; pct = Math.max(pct, Math.min(99, p)); if (lbl != null) h.label(lbl); gambarP(); };
+  h.label = function (l) { label = l; if (MUAT.el && tampil) MUAT.el.querySelector('.ml-label').textContent = l; };
+  h._tutup = function (cara) {
+    if (selesai) return; selesai = true; clearTimeout(tunda); clearInterval(detak);
+    if (MUAT.aktif === h) MUAT.aktif = null;
+    if (!tampil || cara === 'ganti') return;
+    if (cara === 'segera') { if (!MUAT.aktif) MUAT.el.className = ''; return; }
+    pct = 100; tampil = true; gambarP();
+    setTimeout(function () {
+      if (MUAT.aktif || !MUAT.el) return; MUAT.el.className = 'keluar';
+      setTimeout(function () { if (!MUAT.aktif && MUAT.el) MUAT.el.className = ''; }, 250);
+    }, 220);
+  };
+  h.selesai = function () { if (!selesai && !manual) muatCatat(kunci, Date.now() - t0); h._tutup('normal'); };
+  h.gagal = function () { h._tutup('segera'); };
+  MUAT.aktif = h; return h;
+}
+
+/* Alamat resmi Generator Soal. Baru tersedia untuk SMA. */
+var SISTEM = 'AKfycbzJQ-22QeesYRTPZLjrQuMw-5Ox9vo8y2z3xI9PMuGshvGj2dEC88WFQat3wZCyjfR_';
+function buka() {
+  document.documentElement.style.setProperty('--p', '#FFE291');
+  document.documentElement.style.setProperty('--warna-muat', '#0F4A3C');
+  MUAT.logo = 'img/modul/logo.png';
+  var L = mulaiMuat('Membuka Generator Soal', { kunci: 'sistem_soal', kira: 5000, segera: true }), b = document.getElementById('bingkai');
+  /* Bingkai Google siap lebih dulu daripada isinya, jadi cincin menunggu bingkai dalam terbentuk, lalu 2,5 detik lagi */
+  b.onload = function () {
+    var batas = Date.now() + 6000;
+    (function tunggu() {
+      var ada = false; try { ada = b.contentWindow.length > 0 && b.contentWindow[0].length > 0; } catch (e) {}
+      if (ada || Date.now() > batas) setTimeout(L.selesai, 2500); else setTimeout(tunggu, 150);
+    })();
+  };
+  b.src = 'https://script.google.com/macros/s/' + SISTEM + '/exec';
+}
+/* Tombol Keluar di dalam aplikasi meminta halaman ini membuka ulang bingkainya, sehingga halaman NIP muncul kembali */
+window.addEventListener('message', function (e) {
+  if (e.data === 'diqeast:buka-ulang' && /^https:[/][/][a-z0-9-]+-script[.]googleusercontent[.]com$/.test(e.origin)) buka();
+});
+/* Bila peramban memulihkan halaman ini dari ingatannya (tombol Kembali atau Maju), aplikasi dibuka ulang supaya NIP diminta lagi */
+window.addEventListener('pageshow', function (e) { if (e.persisted) buka(); });
+buka();
+</script></body></html>

@@ -27,11 +27,13 @@ window.PORTAL = {
       utama: 'hp', halaman: 'administrasi.html', cari: 'absensi presensi kehadiran jurnal rapor siswa android'
     },
     {
-      id: 'generator-soal', kerja: 'Membuat Soal', nama: 'Generator Soal', jenis: 'Generator', status: 'nanti', ikon: 'memo', latar: '#FFE291',
+      id: 'generator-soal', kerja: 'Membuat Soal', nama: 'Generator Soal', jenis: 'Generator', status: 'siap', ikon: 'memo', latar: '#FFE291',
       peran: ['guru', 'kurikulum'],
-      ket: 'Naskah soal lengkap dengan kisi-kisi dan pembahasan.',
+      ket: 'Soal SMA dengan kisi-kisi dan pembahasan.',
       bisa: ['Naskah soal dan paket B', 'Kunci dan pembahasan', 'Kisi-kisi dan kartu soal', 'Lembar jawaban'],
-      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Word', cari: 'ujian asas asts ulangan bank soal'
+      jenjang: 'Khusus SMA',
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Word',
+      buka: 'buka-soal.html', cari: 'ujian asas asts ulangan bank soal sma'
     },
     {
       id: 'generator-prompt', kerja: 'Menyiapkan LKPD dan Slide', nama: 'Prompt Perangkat', jenis: 'Generator', status: 'nanti', ikon: 'light_bulb', latar: '#D8CCFF',
@@ -114,6 +116,7 @@ window.PORTAL = {
   ],
 
   kabar: [
+    { tanggal: '2026-12-25', alat: 'generator-soal', isi: 'Generator Soal dapat dibuka dari portal, khusus SMA.' },
     { tanggal: '2026-12-25', alat: 'modul-ajar',   isi: 'Nomor dan letak tanda tangan di Word dirapikan.' },
     { tanggal: '2026-12-24', alat: 'modul-ajar',   isi: 'Pilihan taksonomi Bloom dan SOLO ditambahkan.' },
     { tanggal: '2026-12-24', alat: 'administrasi', isi: 'Versi 2.14 selesai. Demo dapat dicoba di browser.' }
