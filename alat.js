@@ -4,7 +4,7 @@
    Menambah peran  : tambah satu baris di bagian "peran", lalu tulis id-nya pada alat yang sesuai.
    status "siap"   : tombol Buka muncul dan memakai alamat di "buka".
    status "nanti"  : tertulis Sedang Disiapkan, halaman keterangannya tetap dapat dibaca.
-   ikon            : nama berkas di img/ikon (tanpa .png).   latar : warna muda di belakang ikon. */
+   ikon            : nama berkas di img/ikon (tanpa .webp).   latar : warna muda di belakang ikon. */
 window.PORTAL = {
 
   peran: [

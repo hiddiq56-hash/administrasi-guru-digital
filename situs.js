@@ -2,11 +2,11 @@
 (function(){
 var D=window.PORTAL,q=function(s,e){return(e||document).querySelector(s)},qa=function(s){return[].slice.call(document.querySelectorAll(s))};
 var bersih=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var ikon=function(n){return '<img src="img/ikon/'+(n||'open_file_folder')+'.png" alt="" width="256" height="256">'};
+var ikon=function(n){return '<img src="img/ikon/'+(n||'open_file_folder')+'.webp" alt="" width="256" height="256">'};
 var alamat=function(a){return a.halaman||'alat.html#'+a.id},cari=function(x,id){return x.filter(function(o){return o.id===id})[0]};
 var urut=function(x){return x.filter(function(a){return a.status==='siap'}).concat(x.filter(function(a){return a.status!=='siap'}))};
 var milik=function(p){return urut(D.alat.filter(function(a){return p==='semua'||a.peran.indexOf(p)>=0}))};
-var gambar={hp:'<img class="tangan" src="img/foto/tangan-absen.webp" width="900" height="938" alt="">',laptop:'<div class="jendela"><img src="img/modul/aplikasi.jpg" width="1366" height="876" alt=""></div>'};
+var gambar={hp:'<img class="tangan" src="img/foto/tangan-absen.webp" width="900" height="938" alt="">',laptop:'<div class="jendela"><img src="img/modul/aplikasi.webp" width="1366" height="876" alt=""></div>'};
 
 /* menu dan kaki halaman */
 var tMenu=function(x,k){return x.map(function(o){return '<a href="'+k(o)+'">'+ikon(o.ikon)+bersih(o.nama)+'</a>'}).join('')},kePeran=function(p){return 'index.html#'+p.id};
@@ -49,7 +49,7 @@ if(pr){
 }
 /* halaman satu alat: alat.html#id */
 if(q('#satu')){var isi=function(){var a=cari(D.alat,location.hash.slice(1));if(!a){location.replace('index.html#alat');return}if(a.halaman){location.replace(a.halaman);return}
- document.title=a.nama+', Diqeast Education';q('.kop').style.setProperty('--p',a.latar);q('#nama').textContent=q('#jj').textContent=a.nama;q('#ket').textContent=a.ket;q('#gbr').src='img/ikon/'+a.ikon+'.png';q('#aksi').innerHTML=a.status==='siap'&&a.buka?'<a class="tb" href="'+a.buka+'">Buka '+bersih(a.nama)+'</a>':'<span class="tb mati">Sedang Disiapkan</span><a class="tb g" href="index.html#alat">Lihat Alat Lain</a>';
+ document.title=a.nama+', Diqeast Education';q('.kop').style.setProperty('--p',a.latar);q('#nama').textContent=q('#jj').textContent=a.nama;q('#ket').textContent=a.ket;q('#gbr').src='img/ikon/'+a.ikon+'.webp';q('#aksi').innerHTML=a.status==='siap'&&a.buka?'<a class="tb" href="'+a.buka+'">Buka '+bersih(a.nama)+'</a>':'<span class="tb mati">Sedang Disiapkan</span><a class="tb g" href="index.html#alat">Lihat Alat Lain</a>';
  q('#fak').innerHTML=[['Untuk',a.peran.map(function(p){return cari(D.peran,p).nama}).join(', ')],['Perangkat',a.perangkat],['Internet',a.internet],['Hasil',a.hasil]].map(function(f){return '<div><span>'+f[0]+'</span><b>'+bersih(f[1])+'</b></div>'}).join('');
  q('#bisa').innerHTML=a.bisa.map(function(b){return '<li>'+ikon('check_mark_button')+'<b>'+bersih(b)+'</b></li>'}).join('');
  var dekat=D.alat.filter(function(x){return x!==a&&x.peran.some(function(p){return a.peran.indexOf(p)>=0})}),lain=D.alat.filter(function(x){return x!==a&&dekat.indexOf(x)<0}),k=innerWidth>1080?4:3;susun(q('#rak'),urut(dekat).concat(urut(lain)).slice(0,k),true);scrollTo(0,0)};isi();addEventListener('hashchange',isi);pantau(q('#rak'),isi)}
