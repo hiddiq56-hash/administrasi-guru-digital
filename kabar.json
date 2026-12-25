@@ -1,21 +1,21 @@
 {
   "android": {
-    "versi": "2.3.6",
-    "kode": 79,
-    "ukuran": 44696308,
-    "sha256": "80639036c639da133b41c739dba5b5e0cc5a8e7df51133ad05ff3eddee33a6dc",
-    "catatan": "Syarat Pakai dan Kebijakan Privasi (menu Saya, Tentang).\nProfil siswa dengan foto.\nNomor WhatsApp wali dan menu Orang Tua.\nCari kelas, status siswa, dan salin jurnal ke kelas lain.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.6/APK-Guru-v2.3.6.apk",
-    "diunggah": "2026-12-22"
+    "versi": "2.14.3",
+    "kode": 101,
+    "ukuran": 43024728,
+    "sha256": "235000b2e818a12f2a48396445fa9a6449b4017dd0ac10b7950a083457912729",
+    "catatan": "Aplikasi memerlukan kode pemakaian dari pengelola.\nOlah Nilai, Format Cetak, dan Wali Kelas.\nRekap semua kelas dalam satu berkas dan pengingat mengajar.\nData dapat dipindahkan ke perangkat baru tanpa mengisi formulir.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.14.3/APK-Guru-v2.14.3.apk",
+    "diunggah": "2026-12-25"
   },
   "windows": {
-    "versi": "2.3.6",
-    "kode": 79,
-    "ukuran": 19716382,
-    "sha256": "ac020b3f060c3a45babde3fd256c3a68b8207ae760ca7ae2f869130f07532618",
-    "catatan": "Syarat Pakai dan Kebijakan Privasi (menu Saya, Tentang).\nProfil siswa dengan foto.\nNomor WhatsApp wali dan menu Orang Tua.\nCari kelas, status siswa, dan salin jurnal ke kelas lain.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.3.6/Administrasi-Guru-Windows-v2.3.6.zip",
-    "diunggah": "2026-12-22"
+    "versi": "2.14.3",
+    "kode": 101,
+    "ukuran": 19187593,
+    "sha256": "d2edbd2bec6cd27b124fbd744f252920caa0ac66d8abcc4a47515ce013ecb14b",
+    "catatan": "Aplikasi memerlukan kode pemakaian dari pengelola.\nOlah Nilai, Format Cetak, dan Wali Kelas.\nRekap semua kelas dalam satu berkas dan pengingat mengajar.\nData dapat dipindahkan ke perangkat baru tanpa mengisi formulir.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.14.3/Administrasi-Guru-Windows-v2.14.3.zip",
+    "diunggah": "2026-12-25"
   },
   "pengumuman": []
 }
