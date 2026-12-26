@@ -6,7 +6,7 @@
 <div class="turun"><button type="button" aria-expanded="false">Alat<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500l5 5 5-5"/></svg></button><div class="lembar tiga" data-menu="alat"></div></div>
 <div class="turun"><button type="button" aria-expanded="false">Untuk Siapa<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500l5 5 5-5"/></svg></button><div class="lembar satu" data-menu="peran"></div></div>
 <a href="index.html#kabar">Kabar</a><a href="index.html#bantuan">Bantuan</a><a class="tb" href="daftar.html">Daftar</a></nav></div></header>
-<main><div class="pita"><div class="w isian"><section><h1>Pendaftaran</h1><p class="p">Lengkapi formulir untuk memperoleh kode pemakaian aplikasi Administrasi Guru Digital.</p><ol class="lkh"><li><i>1</i><div><b>Pengajuan</b><p>Isi formulir dengan data yang benar.</p></div></li><li><i>2</i><div><b>Verifikasi</b><p>Data pendaftaran diperiksa oleh pengelola.</p></div></li><li><i>3</i><div><b>Pengiriman Kode</b><p>Kode dikirimkan melalui WhatsApp.</p></div></li><li><i>4</i><div><b>Aktivasi</b><p>Masukkan kode saat pertama kali membuka aplikasi.</p></div></li></ol><p class="p" style="font-size:15px"><b>Perlindungan Data.</b> Data pendaftaran hanya digunakan untuk verifikasi, pengiriman kode, dan bantuan. Data siswa tidak diminta.</p></section><section class="fk" aria-live="polite"><form id="f" novalidate><h2>Data Pendaftar</h2><p class="w1">Isian bertanda <i class="b">*</i> wajib dilengkapi.</p>
+<main><div class="pita"><div class="w isian"><section><h1>Pendaftaran</h1><p class="p">Lengkapi formulir untuk memperoleh kode pemakaian aplikasi Administrasi Guru Digital.</p><ol class="lkh"><li><i>1</i><div><b>Pengajuan</b><p>Isi formulir dengan data yang benar.</p></div></li><li><i>2</i><div><b>Verifikasi</b><p>Data pendaftaran diperiksa oleh pengelola.</p></div></li><li><i>3</i><div><b>Pengiriman Kode</b><p>Kode dikirimkan melalui WhatsApp.</p></div></li><li><i>4</i><div><b>Aktivasi</b><p>Masukkan kode saat pertama kali membuka aplikasi.</p></div></li></ol><p class="p" style="font-size:15px"><b>Perlindungan Data.</b> Data pendaftaran hanya digunakan untuk verifikasi, pengiriman kode, dan bantuan. Data siswa tidak diminta.</p></section><section class="fk" aria-live="polite"><form id="f" novalidate><h2>Data Pendaftar</h2><div class="sp" id="petunjuk"><b>Petunjuk</b>Isian bertanda * wajib dilengkapi.</div>
 <div class="sp i" id="umum" hidden></div>
 <div class="fd"><label for="nama">Nama Lengkap dan Gelar <i class="b">*</i></label><input id="nama" maxlength="80" autocomplete="name" aria-describedby="s-nama" required><p class="sl" id="s-nama">Nama belum diisi dengan benar.</p></div>
 <div class="f2"><div class="fd"><label for="sekolah">Nama Sekolah <i class="b">*</i></label><input id="sekolah" maxlength="100" autocomplete="organization" aria-describedby="s-sekolah" required><p class="sl" id="s-sekolah">Nama sekolah belum diisi.</p></div>
@@ -44,7 +44,7 @@ function terdaftar() {
   if (wa) isi.push(tautan('Hubungi Pengelola', 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo, saya ingin menanyakan pendaftaran Administrasi Guru Digital.')));
   isi.push(tautan('Kembali ke Beranda', 'index.html', 'g')); tampil(isi);
 }
-function tutup() { $('kirim').disabled = true; $('kirim').textContent = 'Pendaftaran belum dibuka'; umum('Pendaftaran belum dibuka', 'Silakan kembali beberapa waktu lagi.'); }
+function tutup() { $('kirim').disabled = true; $('kirim').textContent = 'Pendaftaran belum dibuka'; const p = $('petunjuk'); p.classList.add('i'); p.replaceChildren(el('b', 'Pendaftaran belum dibuka'), document.createTextNode('Silakan kembali beberapa waktu lagi.')); } // tulisan berganti di tempat, supaya isian tidak bergeser
 async function tanya(isi) {
   const batal = new AbortController(), t = setTimeout(() => batal.abort(), 40000);
   try { return await (await fetch(ALAMAT, isi ? { method: 'POST', body: JSON.stringify(isi), signal: batal.signal } : { signal: batal.signal })).json(); } finally { clearTimeout(t); }
@@ -64,7 +64,7 @@ f.addEventListener('submit', async e => {
   } catch (x) { sebab = 'internet'; }
   if (sebab === 'terdaftar') return terdaftar();
   sibuk = false; $('kirim').disabled = false; $('kirim').textContent = 'Kirim Pendaftaran';
-  if (sebab === 'tutup') tutup();
+  if (sebab === 'tutup') { tutup(); $('petunjuk').scrollIntoView({ block: 'center' }); }
   else if (sebab === 'penuh') umum('Pendaftaran sedang ramai', 'Batas pendaftaran untuk saat ini sudah tercapai. Silakan coba beberapa jam lagi.');
   else if (sebab === 'isian') umum('Data belum lengkap', 'Silakan periksa kembali isian Anda.');
   else umum('Jawaban belum diterima', 'Periksa koneksi internet Anda, lalu silakan kirim kembali.');
