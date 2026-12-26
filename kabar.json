@@ -1,20 +1,20 @@
 {
   "android": {
-    "versi": "2.16.2",
-    "kode": 105,
-    "ukuran": 43122760,
-    "sha256": "690992214cad63c3428b9cdc130232fcf392638a81db49891c0bfd742daaf1b0",
-    "catatan": "Halaman pembaruan selalu memeriksa versi terbaru saat dibuka.\nLayar pembuka dengan logo bergerak tampil setiap kali aplikasi dibuka.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila tombol Pasang sekarang gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.2/APK-Guru-v2.16.2.apk",
+    "versi": "2.17.0",
+    "kode": 106,
+    "ukuran": 43138856,
+    "sha256": "1b3965ed374ed050ae5503020b7595f0476ba0578f7b2080606fd12fc914383d",
+    "catatan": "Mulai versi ini, pembaruan cukup satu ketukan: versi berikutnya langsung dipasang setelah selesai diunduh (Android 12 ke atas).\nKhusus kali ini, setelah unduhan selesai ketuk Pasang sekarang, lalu Perbarui.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila tombol Pasang sekarang gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.17.0/APK-Guru-v2.17.0.apk",
     "diunggah": "2026-12-26"
   },
   "windows": {
-    "versi": "2.16.2",
-    "kode": 105,
-    "ukuran": 19200528,
-    "sha256": "59fef62be5c2becda78f724c48c9e8c388e96b9e713cb452397ea11338f5a21c",
-    "catatan": "Halaman pembaruan selalu memeriksa versi terbaru saat dibuka.\nLayar pembuka dengan logo bergerak tampil setiap kali aplikasi dibuka.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.2/Administrasi-Guru-Windows-v2.16.2.zip",
+    "versi": "2.17.0",
+    "kode": 106,
+    "ukuran": 19205529,
+    "sha256": "ced854369580495bca561b31eca7aec4f068f8d64adf27bf887d9db595162b1c",
+    "catatan": "Mulai versi ini, pembaruan cukup satu ketukan: aplikasi langsung diganti setelah selesai diunduh, lalu terbuka lagi.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.17.0/Administrasi-Guru-Windows-v2.17.0.zip",
     "diunggah": "2026-12-26"
   },
   "pengumuman": []
