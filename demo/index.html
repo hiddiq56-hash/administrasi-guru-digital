@@ -21,7 +21,7 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B
 .utama:active{transform:translateY(3px);box-shadow:0 1px 0 #0E3F73}
 .garis{background:#fff;color:#0E3F73;border:2px solid #1B5FA8;margin-left:8px}
 .catatan{font-size:12.5px;color:#5A6B7C;margin-top:16px;line-height:1.5}
-.hp{position:relative;height:min(92vh,860px);aspect-ratio:1080/2400;background:#101820;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(14,63,115,.28)}
+.hp{position:relative;height:min(92vh,860px);aspect-ratio:629/1362;background:#101820;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(14,63,115,.28)}
 .layar{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
 .layar img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
 .titik{position:absolute;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
@@ -34,7 +34,7 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B
 @media(max-width:800px){
  .halaman{flex-direction:column;gap:18px;padding:0}
  .samping{max-width:none;padding:18px 18px 0;order:2}
- .hp{order:1;height:auto;width:100%;max-width:440px;aspect-ratio:1080/2400;border-radius:0;padding:0;box-shadow:none}
+ .hp{order:1;height:auto;width:100%;max-width:440px;aspect-ratio:629/1362;border-radius:0;padding:0;box-shadow:none}
  .layar{border-radius:0}
  .samping h1{font-size:24px}
 }
@@ -47,10 +47,10 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B
     <h1>Coba dulu aplikasinya, tanpa memasang apa pun</h1>
     <p>Ini contoh tampilan <b>Administrasi Guru Digital</b> dengan data rekaan. Ketuk bagian layar yang berkedip kuning, seperti di HP sungguhan.</p>
     <ul class="langkah">
-      <li><b>1.</b> Ketuk <b>Absen</b>, lalu <b>Simpan</b>.</li>
+      <li><b>1.</b> Ketuk <b>Presensi</b>, tandai siswa yang tidak hadir, ketuk <b>Sisanya hadir</b>, lalu <b>Simpan</b>.</li>
       <li><b>2.</b> Isi <b>Jurnal</b> atau <b>Nilai</b> dari tab di atas.</li>
-      <li><b>3.</b> Kembali ke Beranda, ketuk <b>Alat Kelas</b>, lalu putar roda undian.</li>
-      <li><b>4.</b> Lihat juga Rekap, Daftar Siswa, Berkas Saya, dan Jadwal.</li>
+      <li><b>3.</b> Kembali ke Beranda, ketuk <b>Alat Kelas</b>, lalu putar <b>Roda Undian</b>.</li>
+      <li><b>4.</b> Lihat juga Kelas Saya, Cetak Laporan, Daftar Siswa, dan Jadwal.</li>
     </ul>
     <button class="tombol utama" id="unduh" type="button">Kembali ke halaman utama</button>
     <button class="tombol garis" id="saklar" type="button">Sembunyikan kedipan</button>
@@ -67,29 +67,38 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B
 </div>
 <script>
 (function(){
-  var W=1080,H=2400;
-  var SIS=[[200,2290,150,110,'@kembali'],[465,2290,150,110,'beranda']];
-  var MENU=[[40,2125,150,140,'kelas'],[250,2125,150,140,'jadwal'],[450,2060,180,200,'beranda'],[690,2125,140,140,'pesan'],[900,2125,140,140,'saya']];
-  var BACK=[[30,150,120,120,'@kembali']];
+  /* Titik ketuk memakai ukuran gambar 629 x 1362: [kiri, atas, lebar, tinggi, tujuan, pesan]. */
+  var W=629,H=1362;
+  var MENU=[[14,1262,100,96,'kelas'],[139,1262,100,96,'jadwal'],[262,1228,106,130,'beranda'],[389,1262,100,96,'pesan'],[515,1262,100,96,'saya']];
+  var BACK=[[20,52,72,72,'@kembali']];
+  var TAB=[[24,178,140,62,'absen'],[178,178,134,62,'jurnal'],[322,178,130,62,'nilai']];
   function gabung(){var r=[];for(var i=0;i<arguments.length;i++)r=r.concat(arguments[i]);return r;}
+  function tab(k){return TAB.filter(function(t){return t[4]!==k;});}
+  function ubin(k,b,t){return [50+k*138,[482,656,808][b],118,136,t];}
   var L={
-    beranda:gabung([[80,595,725,115,'absen'],[80,905,200,200,'absen'],[320,905,200,200,'jurnal'],[560,905,200,200,'nilai'],[800,905,200,200,'rekap'],
-      [80,1155,200,200,'siswa'],[320,1155,200,200,'kelas'],[560,1155,200,200,'roda'],[80,1400,200,200,'berkas'],[320,1400,200,200,'pengingat'],[560,1400,200,200,'persiapan']],MENU,SIS),
-    kelas:gabung([[80,760,215,185,'absen'],[315,760,215,185,'jurnal'],[550,760,215,185,'nilai'],[785,760,215,185,'rekap'],[775,1298,235,115,'jurnal']],MENU,SIS),
-    absen:gabung(BACK,[[300,357,250,100,'jurnal'],[560,357,240,100,'nilai'],[220,2105,820,145,'jurnal','Tersimpan. Aplikasi lanjut ke Jurnal.']],SIS),
-    jurnal:gabung(BACK,[[42,357,250,100,'absen'],[560,357,240,100,'nilai'],[30,2110,1020,140,'kelas','Jurnal tersimpan.']],SIS),
-    nilai:gabung(BACK,[[42,357,250,100,'absen'],[300,357,250,100,'jurnal'],[40,2105,1000,145,'kelas','Nilai tersimpan.']],SIS),
-    rekap:gabung(BACK,SIS),
-    siswa:gabung(BACK,SIS),
-    berkas:gabung(BACK,SIS),
-    pengingat:gabung(BACK,SIS),
-    persiapan:gabung(BACK,SIS),
-    roda:gabung(BACK,[[30,2100,1020,145,'@putar'],[150,580,780,780,'@putar']],SIS),
-    'roda-putar':SIS,
-    'roda-hasil':gabung(BACK,[[30,2100,1020,145,'@putar']],SIS),
-    jadwal:gabung(MENU,SIS),
-    pesan:gabung(MENU,SIS),
-    saya:gabung(MENU,SIS)
+    beranda:gabung([[52,286,124,80,'absen'],[186,286,124,80,'jurnal'],[319,286,124,80,'nilai'],[452,286,124,80,'kelas-isi'],
+      ubin(0,0,'absen'),ubin(1,0,'jurnal'),ubin(2,0,'nilai'),ubin(3,0,'rekap'),ubin(0,1,'siswa'),ubin(1,1,'kelas'),ubin(2,1,'alat'),
+      ubin(0,2,'berkas'),ubin(1,2,'pengingat'),ubin(2,2,'persiapan')],MENU),
+    kelas:gabung([[24,218,580,186,'kelas-isi'],[24,420,580,186,'kelas-isi'],[24,622,580,186,'kelas-isi']],MENU),
+    'kelas-isi':BACK,
+    absen:gabung(BACK,tab('absen'),[[312,496,288,720,'absen-tandai'],[392,410,216,68,'absen-lengkap','Siswa yang belum ditandai menjadi hadir.']]),
+    'absen-tandai':gabung(BACK,tab('absen'),[[392,410,216,68,'absen-lengkap','Siswa yang belum ditandai menjadi hadir.']]),
+    'absen-lengkap':gabung(BACK,tab('absen'),[[134,1258,470,88,'absen-simpan']]),
+    'absen-simpan':[[318,912,256,88,'jurnal','Tersimpan. Aplikasi lanjut ke Jurnal.'],[56,912,256,88,'absen-lengkap']],
+    jurnal:gabung(BACK,tab('jurnal'),[[18,1258,592,88,'kelas','Jurnal tersimpan.']]),
+    nilai:gabung(BACK,tab('nilai'),[[18,1258,592,88,'kelas','Nilai tersimpan.']]),
+    rekap:BACK,
+    siswa:BACK,
+    berkas:BACK,
+    pengingat:BACK,
+    persiapan:BACK,
+    alat:gabung(BACK,[[324,412,284,230,'roda']]),
+    roda:gabung(BACK,[[18,1258,592,88,'@putar'],[80,230,470,470,'@putar']]),
+    'roda-putar':[],
+    'roda-hasil':gabung(BACK,[[18,1258,592,88,'@putar']]),
+    jadwal:MENU,
+    pesan:MENU,
+    saya:MENU
   };
   var BASIS='img/';
   var gambar=document.getElementById('gambar'),wadah=document.getElementById('titik'),

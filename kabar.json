@@ -1,20 +1,20 @@
 {
   "android": {
-    "versi": "2.18.0",
-    "kode": 107,
-    "ukuran": 43274388,
-    "sha256": "390b0fa5ab8e3755dc64d4daa60f6ebd85ab1971e20492983b15036cb8b4d6a2",
-    "catatan": "Siswa yang belum diabsen kini berwarna putih. Tandai yang tidak hadir, lalu ketuk Sisanya hadir. Bolos memiliki tombol sendiri.\nJadwal wajib diatur sebelum mengisi absen dan jurnal. Kelas yang belum memiliki jadwal bertulisan Atur jadwal.\nTanggal yang terlewat ditagih di Isian Lama (dahulu Riwayat).\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.0/APK-Guru-v2.18.0.apk",
+    "versi": "2.18.1",
+    "kode": 108,
+    "ukuran": 43274392,
+    "sha256": "8796df2d9d260fe50933e05d38dbf7375aa257f307fec5afedb842dc67c70595",
+    "catatan": "Istilah Absen di aplikasi kini menjadi Presensi. Cara mengisinya tetap sama.\nBila Anda belum memasang 2.18.0: siswa yang belum diabsen berwarna putih, Bolos memiliki tombol sendiri, dan jadwal wajib diatur sebelum mengisi presensi dan jurnal.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.1/APK-Guru-v2.18.1.apk",
     "diunggah": "2026-12-26"
   },
   "windows": {
-    "versi": "2.18.0",
-    "kode": 107,
-    "ukuran": 19254019,
-    "sha256": "c4f42277d1e9a52c54de2bc0a425bdfe2a394fbc8f394bcec8073a1875c8a493",
-    "catatan": "Siswa yang belum diabsen kini berwarna putih. Tandai yang tidak hadir, lalu ketuk Sisanya hadir. Bolos memiliki tombol sendiri.\nJadwal wajib diatur sebelum mengisi absen dan jurnal. Kelas yang belum memiliki jadwal bertulisan Atur jadwal.\nTanggal yang terlewat ditagih di Isian Lama (dahulu Riwayat).\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.0/Administrasi-Guru-Windows-v2.18.0.zip",
+    "versi": "2.18.1",
+    "kode": 108,
+    "ukuran": 19253971,
+    "sha256": "1ee8e91112f12f2327d3f2dacb8ebe3b7cad49df6d6637b5699e1c07aa078390",
+    "catatan": "Istilah Absen di aplikasi kini menjadi Presensi. Cara mengisinya tetap sama.\nBila Anda belum memasang 2.18.0: siswa yang belum diabsen berwarna putih, Bolos memiliki tombol sendiri, dan jadwal wajib diatur sebelum mengisi presensi dan jurnal.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.1/Administrasi-Guru-Windows-v2.18.1.zip",
     "diunggah": "2026-12-26"
   },
   "pengumuman": []

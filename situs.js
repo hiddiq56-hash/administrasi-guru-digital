@@ -38,7 +38,7 @@ if(pr){
  var tampil=function(){var k=kata.value.toLowerCase().split(/\s+/).filter(Boolean),p=cari(ps,kini),x=k.length?urut(D.alat.filter(function(a){var t=[a.nama,a.kerja,a.ket,a.jenis,a.cari,a.bisa.join(' '),a.hasil].join(' ').toLowerCase();return k.every(function(w){return t.indexOf(w)>=0})})):milik(kini);
   q('#judul').textContent=k.length?'Hasil Pencarian':p.id==='semua'?p.nama:'Alat untuk '+p.nama;q('#ket').textContent=k.length?(x.length?x.length+' alat ditemukan.':'Belum ada alat yang cocok.'):p.ket;q('#semua').hidden=!k.length&&kini==='semua';
   qa('#peran button').forEach(function(b){b.setAttribute('aria-pressed',String(!k.length&&b.dataset.p===kini))});
-  if(x.length)susun(rak,x);else rak.innerHTML='<div class="kosong">'+ikon('magnifying_glass_tilted_left')+'<div><h3>Alat Tidak Ditemukan</h3><p>Coba kata lain, misalnya absen atau soal.</p></div></div>'};
+  if(x.length)susun(rak,x);else rak.innerHTML='<div class="kosong">'+ikon('magnifying_glass_tilted_left')+'<div><h3>Alat Tidak Ditemukan</h3><p>Coba kata lain, misalnya presensi atau soal.</p></div></div>'};
  var ke=function(id){kini=id;kata.value='';tampil()},lihat=function(){q('#alat').scrollIntoView()};
  pr.onclick=function(e){var b=e.target.closest('button');if(b){ke(b.dataset.p);history.replaceState(null,'',b.dataset.p==='semua'?location.pathname:'#'+b.dataset.p)}};
  q('#semua').onclick=function(e){e.preventDefault();ke('semua');history.replaceState(null,'',location.pathname)};kata.oninput=function(){kini='semua';tampil()};q('#cari').onsubmit=function(e){e.preventDefault();kata.blur();lihat()};
@@ -54,4 +54,7 @@ if(q('#satu')){var isi=function(){var a=cari(D.alat,location.hash.slice(1));if(!
  q('#bisa').innerHTML=a.bisa.map(function(b){return '<li>'+ikon('check_mark_button')+'<b>'+bersih(b)+'</b></li>'}).join('');
  var dekat=D.alat.filter(function(x){return x!==a&&x.peran.some(function(p){return a.peran.indexOf(p)>=0})}),lain=D.alat.filter(function(x){return x!==a&&dekat.indexOf(x)<0}),k=innerWidth>1080?4:3;susun(q('#rak'),urut(dekat).concat(urut(lain)).slice(0,k),true);scrollTo(0,0)};isi();addEventListener('hashchange',isi);pantau(q('#rak'),isi)}
 else if(q('#terkait')){var tk=q('#terkait'),r2=function(){var a=cari(D.alat,tk.dataset.id);susun(tk,urut(D.alat.filter(function(x){return x!==a&&x.peran.some(function(p){return a.peran.indexOf(p)>=0})})).slice(0,innerWidth>1080?4:3),true)};r2();pantau(tk,r2)}
+
+/* tombol unduh: alamat berkas terbaru dibaca dari kabar.json; bila gagal, tombol membuka halaman unduhan GitHub */
+var tUnduh=qa('[data-unduh]');if(tUnduh.length&&window.fetch)fetch('kabar.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(k){tUnduh.forEach(function(e){var b=k[e.getAttribute('data-unduh')],u=b&&b.url;if(u&&u.indexOf('https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/')===0)e.href=u})}).catch(function(){});
 })();

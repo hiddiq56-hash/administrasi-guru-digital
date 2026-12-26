@@ -21,10 +21,10 @@ window.PORTAL = {
     {
       id: 'administrasi', kerja: 'Mengabsen dan Menilai', nama: 'Administrasi Guru', jenis: 'Aplikasi', status: 'siap', ikon: 'clipboard', latar: '#BFE2FF',
       peran: ['guru', 'wali'],
-      ket: 'Absen, jurnal, dan nilai dicatat di HP saat mengajar.',
-      bisa: ['Absen cukup dengan mengetuk nama', 'Nilai akhir dihitung otomatis', 'Rekap PDF dan Excel'],
+      ket: 'Presensi, jurnal, dan nilai dicatat di HP saat mengajar.',
+      bisa: ['Presensi cukup dengan mengetuk nama', 'Nilai akhir dihitung otomatis', 'Rekap PDF dan Excel'],
       perangkat: 'HP dan laptop', internet: 'Sesekali', hasil: 'PDF, Excel',
-      utama: 'hp', halaman: 'administrasi.html', cari: 'absensi presensi kehadiran jurnal rapor siswa android'
+      utama: 'hp', halaman: 'administrasi.html', cari: 'absen absensi presensi kehadiran jurnal rapor siswa android'
     },
     {
       id: 'generator-soal', kerja: 'Membuat Soal', nama: 'Generator Soal', jenis: 'Generator', status: 'siap', ikon: 'memo', latar: '#FFE291',
@@ -72,11 +72,11 @@ window.PORTAL = {
       perangkat: 'Laptop', internet: 'Saat mengunduh', hasil: 'Berkas Word', cari: 'unduhan format template chatgpt gemini'
     },
     {
-      id: 'absensi-siswa', kerja: 'Memindai Kehadiran', nama: 'Absensi Siswa', jenis: 'Aplikasi', status: 'nanti', ikon: 'identification_card', latar: '#FFE291',
+      id: 'absensi-siswa', kerja: 'Memindai Kehadiran', nama: 'Presensi Siswa', jenis: 'Aplikasi', status: 'nanti', ikon: 'identification_card', latar: '#FFE291',
       peran: ['operator', 'kesiswaan', 'wali'],
       ket: 'Kartu dipindai saat siswa datang dan pulang.',
       bisa: ['Pindai dengan kamera atau alat pemindai', 'Izin pulang karena sakit atau keperluan', 'Halaman khusus orang tua', 'Rekap harian dan cetak kartu'],
-      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Rekap, kartu', cari: 'barcode qr nisn gerbang presensi kehadiran orang tua'
+      perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Rekap, kartu', cari: 'barcode qr nisn gerbang absen absensi presensi kehadiran orang tua'
     },
     {
       id: 'cari-siswa', kerja: 'Mencari Data Siswa', nama: 'Cari Siswa Dapodik', jenis: 'Berkas', status: 'nanti', ikon: 'magnifying_glass_tilted_left', latar: '#B5EFD0',
@@ -96,7 +96,7 @@ window.PORTAL = {
       id: 'ambalan', kerja: 'Mengurus Pramuka', nama: 'Administrasi Ambalan', jenis: 'Aplikasi', status: 'nanti', ikon: 'tent', latar: '#D8CCFF',
       peran: ['kesiswaan'],
       ket: 'Anggota, kegiatan, surat, dan kas Pramuka.',
-      bisa: ['Data anggota dan sangga', 'Absensi dan kegiatan', 'Surat, arsip, dan inventaris', 'Kas ambalan'],
+      bisa: ['Data anggota dan sangga', 'Presensi dan kegiatan', 'Surat, arsip, dan inventaris', 'Kas ambalan'],
       perangkat: 'HP dan laptop', internet: 'Diperlukan', hasil: 'Laporan', cari: 'pramuka gudep pembina ekstrakurikuler'
     },
     {
