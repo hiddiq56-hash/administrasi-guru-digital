@@ -1,21 +1,21 @@
 {
   "android": {
-    "versi": "2.15.0",
-    "kode": 102,
-    "ukuran": 43129916,
-    "sha256": "36a38d6d4e4ba414fc1ce29b978a4ba9c2bf0b3a5e33e20c4d5aad99689fcdc3",
-    "catatan": "Aplikasi dapat dicoba dengan data contoh, tanpa kode dan tanpa internet.\nHasil cetak dari data contoh bertulisan CONTOH.\nData Anda tidak berubah. Untuk mencatat siswa sendiri tetap diperlukan kode pemakaian.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.15.0/APK-Guru-v2.15.0.apk",
-    "diunggah": "2026-12-25"
+    "versi": "2.16.0",
+    "kode": 103,
+    "ukuran": 43128972,
+    "sha256": "3419a071de93bc2c7ee152f390be0446cc70ec203bf47dedd4db5a8536b68308",
+    "catatan": "Absen dan jurnal yang sudah disimpan kini terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya menampilkan ringkasan, daftar hadir, jurnal, dan nilai setiap kelas, khusus untuk melihat.\nMenu Rekap menjadi Cetak Laporan, dengan pilihan kertas F4 atau A4 dan tanda tangan.\nWarna ikon setiap alat di Alat Kelas kini berbeda.\nData Anda tidak berubah.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.0/APK-Guru-v2.16.0.apk",
+    "diunggah": "2026-12-26"
   },
   "windows": {
-    "versi": "2.15.0",
-    "kode": 102,
-    "ukuran": 19217607,
-    "sha256": "3dad18424de049cd08b4fdf6fb500ef1167f7e9e6d61620cb8c3589a91df29b6",
-    "catatan": "Aplikasi dapat dicoba dengan data contoh, tanpa kode dan tanpa internet.\nHasil cetak dari data contoh bertulisan CONTOH.\nData Anda tidak berubah. Untuk mencatat siswa sendiri tetap diperlukan kode pemakaian.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.15.0/Administrasi-Guru-Windows-v2.15.0.zip",
-    "diunggah": "2026-12-25"
+    "versi": "2.16.0",
+    "kode": 103,
+    "ukuran": 19204234,
+    "sha256": "a7b1bbda07c6d861ca2beb032f39c72556bf3550612b8a112b67c6586cc4cea5",
+    "catatan": "Absen dan jurnal yang sudah disimpan kini terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya menampilkan ringkasan, daftar hadir, jurnal, dan nilai setiap kelas, khusus untuk melihat.\nMenu Rekap menjadi Cetak Laporan, dengan pilihan kertas F4 atau A4 dan tanda tangan.\nWarna ikon setiap alat di Alat Kelas kini berbeda.\nData Anda tidak berubah.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.0/Administrasi-Guru-Windows-v2.16.0.zip",
+    "diunggah": "2026-12-26"
   },
   "pengumuman": []
 }
