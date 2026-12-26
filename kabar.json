@@ -1,20 +1,20 @@
 {
   "android": {
-    "versi": "2.16.0",
-    "kode": 103,
-    "ukuran": 43128972,
-    "sha256": "3419a071de93bc2c7ee152f390be0446cc70ec203bf47dedd4db5a8536b68308",
-    "catatan": "Absen dan jurnal yang sudah disimpan kini terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya menampilkan ringkasan, daftar hadir, jurnal, dan nilai setiap kelas, khusus untuk melihat.\nMenu Rekap menjadi Cetak Laporan, dengan pilihan kertas F4 atau A4 dan tanda tangan.\nWarna ikon setiap alat di Alat Kelas kini berbeda.\nData Anda tidak berubah.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.0/APK-Guru-v2.16.0.apk",
+    "versi": "2.16.1",
+    "kode": 104,
+    "ukuran": 43130496,
+    "sha256": "b4ba523f60b0e4c91a3d5447192594e2f04a1388bb2540e3a6a4ee8b5d88f57c",
+    "catatan": "PENTING: khusus kali ini, jangan gunakan tombol di bawah. Buka alamat ini di browser HP, unduh berkas APK, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest\nTombol pembaruan kini dapat memasang versi baru dari dalam aplikasi.\nAbsen dan jurnal yang sudah disimpan terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya khusus untuk melihat, dan menu Rekap menjadi Cetak Laporan.\nData Anda tidak berubah.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.1/APK-Guru-v2.16.1.apk",
     "diunggah": "2026-12-26"
   },
   "windows": {
-    "versi": "2.16.0",
-    "kode": 103,
-    "ukuran": 19204234,
-    "sha256": "a7b1bbda07c6d861ca2beb032f39c72556bf3550612b8a112b67c6586cc4cea5",
-    "catatan": "Absen dan jurnal yang sudah disimpan kini terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya menampilkan ringkasan, daftar hadir, jurnal, dan nilai setiap kelas, khusus untuk melihat.\nMenu Rekap menjadi Cetak Laporan, dengan pilihan kertas F4 atau A4 dan tanda tangan.\nWarna ikon setiap alat di Alat Kelas kini berbeda.\nData Anda tidak berubah.",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.0/Administrasi-Guru-Windows-v2.16.0.zip",
+    "versi": "2.16.1",
+    "kode": 104,
+    "ukuran": 19202035,
+    "sha256": "72bf01269d9aa9cb32033671bc0f5b5dcf1cb775640327e57ba961da64795391",
+    "catatan": "PENTING: khusus kali ini, jangan gunakan tombol di bawah. Buka alamat ini di browser, unduh berkas zip, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest\nTombol pembaruan kini dapat memasang versi baru dari dalam aplikasi.\nAbsen dan jurnal yang sudah disimpan terkunci. Ketuk Ubah absen atau Ubah jurnal untuk memperbaikinya.\nKelas Saya khusus untuk melihat, dan menu Rekap menjadi Cetak Laporan.\nData Anda tidak berubah.",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.16.1/Administrasi-Guru-Windows-v2.16.1.zip",
     "diunggah": "2026-12-26"
   },
   "pengumuman": []
