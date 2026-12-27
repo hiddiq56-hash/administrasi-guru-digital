@@ -93,3 +93,52 @@ h1,h2,h3{line-height:1.25;font-weight:700;text-wrap:balance}h1{font-size:46px;li
  .ajak{padding:26px 22px 150px}.ajak h2,.ajak p{max-width:none}.ajak img:nth-of-type(1){width:120px;right:14px}.ajak img:nth-of-type(2){width:78px;right:138px}.ajak img:nth-of-type(3){width:66px;left:20px;right:auto}.kaki>.w{grid-template-columns:1fr 1fr;gap:26px 18px;padding-top:32px}.kaki>.w>div:first-child{grid-column:1/-1}.kop h1{font-size:29px}.kop .tx>p{font-size:16.5px;margin:8px 0 18px}.kop .hg{height:270px}.kop .hg .tangan{width:270px;right:50%;transform:translateX(50%)}.kop .hg .jendela{width:92%;left:4%;top:16px}.fak{margin-top:-30px;padding:18px 0}.fak div{padding:2px 16px}.fit{grid-template-columns:minmax(0,1fr);gap:12px}.naskah section{padding:22px 18px}.fit>*{padding:15px 16px}.layar{gap:20px 14px}.layar .hp{border-radius:22px;padding:5px}.layar .hp img{border-radius:18px}.fk{padding:22px 18px}.f2{grid-template-columns:1fr}.fk dl{grid-template-columns:108px 1fr}.isian h1{font-size:29px}.jj{gap:8px}.jj a{padding:10px 12px}.jj span{font-size:13px}.tanya p{padding-right:10px}.kbr a{padding:12px;gap:14px}.kbr .ub{width:70px;height:70px}}
 @media(max-width:350px){h1,.kop h1{font-size:27px}.kpr{padding:8px 4px;gap:0}.kpr button{font-size:11.5px;letter-spacing:-.2px;padding:10px 0 8px}.lembar.tiga,.lembar.satu{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* ===== PENYEGARAN TAMPILAN, 27 Desember 2026 =====
+   Hanya warna, sudut, dan bayangan; isi dan susunan halaman tidak berubah.
+   Untuk kembali ke tampilan lama, hapus semua baris mulai dari sini sampai akhir berkas. */
+:root{--navy:#142440;--navy2:#234579;--teal:#0B565C;--teal2:#0C7A80;--pucat:#F3F7FD;--kaca:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.12);
+--kisi:linear-gradient(rgba(35,69,121,.055) 1px,#0000 1px),linear-gradient(90deg,rgba(35,69,121,.055) 1px,#0000 1px)}
+body{background:radial-gradient(900px 700px at 100% 900px,#DDE3FF99,#0000 70%),radial-gradient(900px 700px at 0 1500px,#CFF3F480,#0000 70%),#F8FBFF}
+.bag.p{background:none}.bag+.bag{padding-top:20px}
+.pita{background:var(--kisi),linear-gradient(#C4E5FF,#F8FBFF00 620px);background-size:56px 56px,56px 56px,auto}
+/* tombol kapsul */
+.tb{border-radius:99px;border-color:#0000;background:linear-gradient(#E0263F,#C4142D) border-box;box-shadow:var(--kaca),0 10px 20px -8px rgba(196,20,45,.6)}
+.tb:hover{border-color:#0000;background:linear-gradient(#CC1B34,#AE0F26) border-box}
+.tb.g{border-color:#D5DCE8;background:linear-gradient(#fff,#EEF3FA) padding-box,#D5DCE8 border-box;box-shadow:var(--s3)}.tb.g:hover{background:#fff}
+.tb.mati,.tb:disabled{background:#E9EDF4;border-color:#E9EDF4;box-shadow:none}
+.cari{border-radius:99px;padding-left:24px}
+/* menu atas */
+.atas{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media(min-width:961px){.menu>a:not(.tb),.turun>button{border-radius:99px;transition:background .15s,box-shadow .15s}
+ .menu>a[aria-current],.menu>a:not(.tb):hover,.turun>button:hover,.turun.on>button{background:linear-gradient(#fff,#EDF3FB);box-shadow:0 0 0 1px #E3EAF4,0 6px 14px -4px rgba(35,69,121,.22)}.lembar{border-radius:22px}}
+/* pembuka: gradasi lembut dengan kisi tipis */
+.hero{background:var(--kisi),radial-gradient(760px 520px at 0 0,#C6F1F5,#0000 72%),radial-gradient(820px 620px at 100% 20%,#CBD2FF,#0000 72%),linear-gradient(#C4E5FF,#DCEDFF 60%,#F8FBFF);background-size:56px 56px,56px 56px,auto,auto,auto}
+.kop{background:var(--kisi),linear-gradient(#F8FBFF00 35%,#F8FBFF),var(--p,#C4E5FF);background-size:56px 56px,56px 56px,auto,auto}
+.jendela{border-radius:20px;box-shadow:0 0 0 1px #ffffffb0,var(--s2)}
+/* ikon menjadi ubin berbibir tebal */
+.apung{padding:15px;border-radius:26px;background:linear-gradient(#fff,#F0F5FC);box-shadow:0 6px 0 #C9D6EA,0 22px 26px -8px rgba(24,32,56,.36);filter:none}
+.kpr,.fak{border-radius:26px;background:#fff;box-shadow:0 0 0 1px #fff,0 24px 50px -14px rgba(35,69,121,.3)}.kpr button{border-radius:20px}
+.kpr button[aria-pressed=true]{background:linear-gradient(#FFF5F6,#FFE6EA);box-shadow:inset 0 0 0 1px #FFD0D8}
+/* kartu */
+.kt,.kosong,.kbr a,.fit>*,.lkh li,.naskah section{border-radius:24px;box-shadow:0 0 0 1px #E6EDF7,0 12px 28px -12px rgba(35,69,121,.2)}
+.kt:hover,.kbr a:hover,a.kecil:hover{box-shadow:0 0 0 1px #D5E0F0,0 26px 46px -16px rgba(35,69,121,.36)}
+.ub{border-radius:16px}.lencana{border-radius:99px}
+.kt.utm{color:#fff;box-shadow:0 26px 44px -20px rgba(20,36,64,.7);background:linear-gradient(125deg,var(--navy) 20%,var(--navy2))}
+.kt.utm[href^="modul-ajar"]{background:linear-gradient(125deg,var(--teal) 20%,var(--teal2))}
+.kt.utm:before{background:#ffffff1c;box-shadow:0 0 0 70px #ffffff0d}.kt.utm p{color:#E3EBF7}
+.kt.utm .tb{background:linear-gradient(#fff,#E8EFF9);color:var(--navy);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+.ajak{border-radius:28px;background:radial-gradient(circle at 100% 0,#FFF1C4 0 150px,#0000 151px),linear-gradient(135deg,#FFE79F,#FFD76B)}
+.fk,.pj{border-radius:28px}
+/* kaki halaman gelap */
+.kaki{border:0;color:#fff;background:radial-gradient(900px 420px at 60% 120%,#17427A,#0000 75%),#0E1A30}
+.kaki p,.kaki .d a,.kaki .hak{color:#B9C6DB}.kaki .d a:hover{color:#fff}.kaki .hak{border-color:#ffffff1f}
+.kaki .merk img{padding:4px;border-radius:11px;background:#fff}
+.kaki :focus-visible{outline-color:#8CC2FF}
+@media(max-width:640px){.apung{padding:10px;border-radius:19px}.kpr,.fak{border-radius:22px}.kpr button{border-radius:16px}.kt,.kosong,.kbr a,.fit>*,.lkh li{border-radius:20px}.ub{border-radius:14px}.cari{padding-left:18px}}
+
+@media(min-width:961px){.hero .hg .tangan{right:0}}
+/* tulisan sedikit dipertegas supaya tetap terbaca di latar bergradasi */
+.kep a,.tanya p a,.menu>a[aria-current]{color:var(--utama2)}.kt.utm[href^="modul-ajar"] p{color:#fff}
+/* di tablet, tombol kotak kuning bersusun supaya tidak tertutup gambar */
+@media(min-width:641px) and (max-width:960px){.ajak .deret{max-width:52%}}
