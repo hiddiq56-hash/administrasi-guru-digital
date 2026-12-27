@@ -1,21 +1,21 @@
 {
   "android": {
-    "versi": "2.18.2",
-    "kode": 109,
-    "ukuran": 43007765,
-    "sha256": "20c25fb588365b0f776f369cfc9fcdf762440cec3f798d17c444809fba1a42d1",
-    "catatan": "Foto, PDF, dan Word di Berkas Saya kini dibuka dengan aplikasi yang tersedia di HP Anda.\nMenu Traktir Kopi dihapus.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.2/APK-Guru-v2.18.2.apk",
-    "diunggah": "2026-12-27"
+    "versi": "2.19.1",
+    "kode": 111,
+    "ukuran": 43036697,
+    "sha256": "99ed20e890c3ec7ec9dfc7a1a579af2c260c1325dff7d10b7a187130170d0209",
+    "catatan": "HP dan laptop Anda lebih cepat bertemu dan sinkron secara otomatis.\nFoto di Berkas Saya tampil sebagai gambar kecil.\nBeranda mengingatkan bila data Anda baru ada di satu perangkat.\nVersi baru lebih cepat terlihat di lonceng.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.19.1/APK-Guru-v2.19.1.apk",
+    "diunggah": "2026-12-28"
   },
   "windows": {
-    "versi": "2.18.2",
-    "kode": 109,
-    "ukuran": 19236940,
-    "sha256": "c1c82ac6b33154240e8de3e1ed0538fe76d6e972992e370ee69106704f806cf2",
-    "catatan": "Menu Traktir Kopi dihapus.\nDi HP dan tablet, berkas di Berkas Saya kini dibuka dengan aplikasi yang tersedia.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.2/Administrasi-Guru-Windows-v2.18.2.zip",
-    "diunggah": "2026-12-27"
+    "versi": "2.19.1",
+    "kode": 111,
+    "ukuran": 19244980,
+    "sha256": "6209370bf001612a3f9b8915943ffcb29afd57ce506f4cab663506f938939909",
+    "catatan": "HP dan laptop Anda lebih cepat bertemu dan sinkron secara otomatis.\nFoto di Berkas Saya tampil sebagai gambar kecil.\nBeranda mengingatkan bila data Anda baru ada di satu perangkat.\nVersi baru lebih cepat terlihat di lonceng.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.19.1/Administrasi-Guru-Windows-v2.19.1.zip",
+    "diunggah": "2026-12-28"
   },
   "pengumuman": []
 }
