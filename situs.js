@@ -33,7 +33,7 @@ var ulang=[];addEventListener('resize',function(){ulang.forEach(function(f){f()}
 /* halaman depan */
 var pr=q('#peran');
 if(pr){
- var ps=[{id:'semua',nama:'Semua Alat',ikon:'school',ket:'Untuk sekolah dan madrasah.'}].concat(D.peran),kini='semua',rak=q('#rak'),kata=q('#kata');
+ var ps=[{id:'semua',nama:'Semua Alat',ikon:'school',ket:'Untuk Sekolah dan Madrasah'}].concat(D.peran),kini='semua',rak=q('#rak'),kata=q('#kata');
  pr.innerHTML=ps.map(function(p){return '<button type="button" data-p="'+p.id+'">'+ikon(p.ikon)+bersih(p.id==='semua'?'Semua':p.nama)+'</button>'}).join('');if(ps.length>9)pr.style.cssText='grid-auto-flow:row;grid-template-columns:repeat('+(innerWidth>960?Math.ceil(ps.length/2):4)+',minmax(0,1fr))';
  var tampil=function(){var k=kata.value.toLowerCase().split(/\s+/).filter(Boolean),p=cari(ps,kini),x=k.length?urut(D.alat.filter(function(a){var t=[a.nama,a.kerja,a.ket,a.jenis,a.cari,a.bisa.join(' '),a.hasil].join(' ').toLowerCase();return k.every(function(w){return t.indexOf(w)>=0})})):milik(kini);
   q('#judul').textContent=k.length?'Hasil Pencarian':p.id==='semua'?p.nama:'Alat untuk '+p.nama;q('#ket').textContent=k.length?(x.length?x.length+' alat ditemukan.':'Belum ada alat yang cocok.'):p.ket;q('#semua').hidden=!k.length&&kini==='semua';
