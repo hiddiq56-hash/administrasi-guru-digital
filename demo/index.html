@@ -9,35 +9,68 @@
 html,body{height:100%}
 body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B2A3A}
 .halaman{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:20px}
-.samping{max-width:360px}
+.samping{max-width:370px}
 .samping .merek{font-size:13px;letter-spacing:.08em;color:#4A5D70;font-weight:600}
 .samping h1{font-size:30px;line-height:1.2;margin:8px 0 14px;color:#0E3F73}
 .samping p{font-size:15px;line-height:1.55;color:#34465A;margin-bottom:12px}
 .langkah{margin:16px 0 18px;border-left:4px solid #1B5FA8;padding-left:14px}
 .langkah li{list-style:none;font-size:14.5px;line-height:1.5;margin-bottom:6px;color:#25384C}
 .langkah b{color:#0E3F73}
-.tombol{display:inline-block;font:inherit;font-size:15px;font-weight:600;padding:11px 20px;border:0;border-radius:10px;cursor:pointer}
-.utama{background:#1B5FA8;color:#fff;box-shadow:0 4px 0 #0E3F73}
+.tombol{display:inline-block;font:inherit;font-size:15px;font-weight:600;padding:11px 20px;border-radius:10px;cursor:pointer;margin:0 8px 10px 0}
+.utama{background:#1B5FA8;color:#fff;border:2px solid #1B5FA8;box-shadow:0 4px 0 #0E3F73}
 .utama:active{transform:translateY(3px);box-shadow:0 1px 0 #0E3F73}
-.garis{background:#fff;color:#0E3F73;border:2px solid #1B5FA8;margin-left:8px}
-.catatan{font-size:12.5px;color:#5A6B7C;margin-top:16px;line-height:1.5}
-.hp{position:relative;height:min(92vh,860px);aspect-ratio:629/1362;background:#101820;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(14,63,115,.28)}
-.layar{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
-.layar img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
-.titik{position:absolute;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.tampak .titik{outline:3px solid rgba(255,196,0,.95);outline-offset:-3px;animation:kedip 1.6s ease-in-out infinite}
-@keyframes kedip{0%,100%{background:rgba(255,196,0,.05)}50%{background:rgba(255,196,0,.30)}}
-.titik:active{background:rgba(27,95,168,.25)}
-.pesan{position:absolute;left:12px;right:12px;bottom:128px;background:#1B2A3A;color:#fff;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;text-align:center}
+.garis{background:#fff;color:#0E3F73;border:2px solid #1B5FA8}
+.samping .catatan{font-size:13px;color:#5A6B7C;margin-top:8px;line-height:1.5}
+.hp{position:relative;box-sizing:content-box;height:min(calc(92vh - 20px),840px);aspect-ratio:629/1362;background:#101820;border-radius:34px;padding:10px;box-shadow:0 18px 40px rgba(14,63,115,.28);flex:none}
+/* Semua ukuran di dalam layar memakai --s: satu titik pada gambar selebar 629. */
+.layar{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#F2F4F7;user-select:none;-webkit-user-select:none;container-type:inline-size;font-family:Roboto,"Segoe UI",Arial,sans-serif;touch-action:manipulation}
+#isi{--s:calc(100cqw / 629);position:absolute;inset:0}
+#isi img{position:absolute;left:0;top:0;width:100%;display:block;-webkit-user-drag:none;pointer-events:none}
+.gulir{position:absolute;left:0;right:0;overflow:hidden auto;scrollbar-width:none}
+.gulir::-webkit-scrollbar{display:none}
+.gulir>div{position:relative;width:100%}
+.titik{position:absolute;cursor:pointer;border:0;background:none;padding:0;border-radius:calc(12*var(--s));-webkit-tap-highlight-color:transparent}
+.titik:active{background:rgba(27,95,168,.18)}
+.titik:focus-visible{outline:3px solid #FFC400;outline-offset:-3px}
+.tampak .titik{animation:sorot 1.1s ease-in-out}
+.tetap .titik{outline:3px solid rgba(255,190,0,.95);outline-offset:-3px;background:rgba(255,196,0,.14)}
+@keyframes sorot{0%,100%{box-shadow:none;background:none}25%,70%{box-shadow:inset 0 0 0 3px #FFBE00;background:rgba(255,196,0,.22)}}
+.bilah,.beranda{position:absolute;inset:0;pointer-events:none;background-size:100% 100%}
+.bilah{clip-path:inset(92.66% 0 0 0)}
+.beranda{clip-path:circle(calc(46*var(--s)) at calc(314.5*var(--s)) calc(1279*var(--s)))}
+.tanda,.tutup{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.hitung{position:absolute;pointer-events:none;background:#F2F4F7;display:flex;align-items:baseline;gap:calc(22*var(--s));font-size:calc(22*var(--s));color:#5B6878;white-space:nowrap;letter-spacing:.01em}
+.hitung b{font-size:calc(29*var(--s));font-weight:700;margin-right:calc(5*var(--s))}
+.belum{position:absolute;pointer-events:none;background:#F2F4F7;font-size:calc(23*var(--s));font-weight:700;color:#2B3B4E;white-space:nowrap;display:flex;align-items:center}
+.angka{position:absolute;pointer-events:none;background:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(42*var(--s));font-weight:700;color:#8E1B14}
+.gelap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.54);display:flex;align-items:center;justify-content:center;z-index:4;cursor:default}
+.jendela{width:calc(565*var(--s));background:#fff;border-radius:calc(32*var(--s));padding:calc(34*var(--s)) calc(29*var(--s)) calc(27*var(--s));text-align:center;color:#2B3B4E}
+.jendela h2{font-size:calc(30*var(--s));font-weight:700}
+.jendela .besar{font-size:calc(42*var(--s));font-weight:700;color:#143A6B;margin-top:calc(14*var(--s))}
+.jendela .sub{font-size:calc(22*var(--s));line-height:1.36;color:#5B6878;margin-top:calc(8*var(--s));white-space:pre-line}
+.kotak{display:flex;gap:calc(10*var(--s));margin-top:calc(22*var(--s))}
+.kotak div{flex:1;border-radius:calc(16*var(--s));padding:calc(12*var(--s)) 0;font-size:calc(17.5*var(--s));font-weight:700}
+.kotak b{display:block;font-size:calc(32*var(--s))}
+.rinci{background:#F4F6FA;border-radius:calc(16*var(--s));padding:calc(13*var(--s)) calc(19*var(--s));margin-top:calc(20*var(--s));text-align:left;font-size:calc(21*var(--s))}
+.rinci p{display:flex;justify-content:space-between;gap:calc(20*var(--s));padding:calc(8*var(--s)) 0}
+.rinci .kepala{font-size:calc(17.5*var(--s));font-weight:700;color:#8A96A3;letter-spacing:.03em}
+.rinci.isian p{justify-content:flex-start;border-top:1px solid #E1E6EE;line-height:1.3}
+.rinci.isian p:first-child{border-top:0}
+.rinci.isian span:first-child{flex:none;width:calc(128*var(--s));color:#5B6878}
+.pilih{display:flex;gap:calc(16*var(--s));margin-top:calc(26*var(--s))}
+.pilih button{flex:1;font:inherit;font-size:calc(22*var(--s));font-weight:700;height:calc(73*var(--s));border-radius:calc(18*var(--s));cursor:pointer}
+.pilih .batal{background:#fff;color:#1B4F8F;border:1.5px solid #D5DCE6}
+.pilih .ya{background:#143A6B;color:#fff;border:0}
+.pesan{position:absolute;left:12px;right:12px;bottom:15%;background:#1B2A3A;color:#fff;font-size:13.5px;line-height:1.4;padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;text-align:center;z-index:6}
 .pesan.ada{opacity:1;transform:none}
-.pita{position:absolute;top:0;left:0;right:0;background:#FFC400;color:#2A2000;font-size:11.5px;font-weight:700;text-align:center;padding:3px 0;z-index:3;letter-spacing:.04em}
 @media(max-width:800px){
  .halaman{flex-direction:column;gap:18px;padding:0}
- .samping{max-width:none;padding:18px 18px 0;order:2}
+ .samping{max-width:none;padding:0 18px 24px;order:2}
  .hp{order:1;height:auto;width:100%;max-width:440px;aspect-ratio:629/1362;border-radius:0;padding:0;box-shadow:none}
  .layar{border-radius:0}
  .samping h1{font-size:24px}
 }
+@media(prefers-reduced-motion:reduce){.tampak .titik{animation-timing-function:step-end}.pesan{transition:none}}
 </style>
 </head>
 <body>
@@ -45,110 +78,341 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#E9EEF4;color:#1B
   <div class="samping">
     <div class="merek">DIQEAST</div>
     <h1>Coba dulu aplikasinya, tanpa memasang apa pun</h1>
-    <p>Ini contoh tampilan <b>Administrasi Guru Digital</b> dengan data rekaan. Ketuk bagian layar yang berkedip kuning, seperti di HP sungguhan.</p>
+    <p>Ini <b>mode demo</b> Administrasi Guru Digital dengan data contoh. Ketuk dan geser layarnya seperti di HP.</p>
     <ul class="langkah">
       <li><b>1.</b> Ketuk <b>Presensi</b>, tandai siswa yang tidak hadir, ketuk <b>Sisanya hadir</b>, lalu <b>Simpan</b>.</li>
-      <li><b>2.</b> Isi <b>Jurnal</b> atau <b>Nilai</b> dari tab di atas.</li>
-      <li><b>3.</b> Kembali ke Beranda, ketuk <b>Alat Kelas</b>, lalu putar <b>Roda Undian</b>.</li>
-      <li><b>4.</b> Lihat juga Kelas Saya, Cetak Laporan, Daftar Siswa, dan Jadwal.</li>
+      <li><b>2.</b> Lanjutkan ke <b>Jurnal</b>, lalu isi <b>Nilai</b> dengan mengetuk angkanya.</li>
+      <li><b>3.</b> Kembali ke Beranda, buka <b>Alat Kelas</b>, lalu putar <b>Roda Undian</b>.</li>
+      <li><b>4.</b> Lihat juga Cetak Laporan, Kelas Saya, Olah Nilai, dan Orang Tua.</li>
     </ul>
-    <button class="tombol utama" id="unduh" type="button">Kembali ke halaman utama</button>
-    <button class="tombol garis" id="saklar" type="button">Sembunyikan kedipan</button>
-    <p class="catatan">Hanya contoh. Tidak ada yang disimpan, dan tidak memakai data siswa sungguhan. Aplikasi lengkap bekerja tanpa internet, dan tersedia untuk HP, tablet, dan laptop Windows.</p>
+    <p>Menu bergembok, seperti <b>Berkas Saya</b> dan <b>Perangkat</b>, terbuka dengan kode pemakaian.</p>
+    <button class="tombol utama" id="pulang" type="button">Kembali ke halaman utama</button>
+    <button class="tombol garis" id="saklar" type="button" aria-pressed="false">Tunjukkan yang dapat diketuk</button>
+    <p class="catatan">Isian di sini tidak disimpan, dan tidak ada data siswa sungguhan. Sebagian tombol hanya bekerja di aplikasinya, yang tersedia untuk HP, tablet, dan laptop Windows.</p>
   </div>
   <div class="hp">
-    <div class="layar tampak" id="layar">
-      <div class="pita">CONTOH TAMPILAN</div>
-      <img id="gambar" alt="Tampilan aplikasi">
-      <div id="titik"></div>
-      <div class="pesan" id="pesan"></div>
+    <div class="layar" id="layar">
+      <div id="isi"></div>
+      <div class="pesan" id="pesan" role="status"></div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  /* Titik ketuk memakai ukuran gambar 629 x 1362: [kiri, atas, lebar, tinggi, tujuan, pesan]. */
-  var W=629,H=1362;
-  var MENU=[[14,1262,100,96,'kelas'],[139,1262,100,96,'jadwal'],[262,1228,106,130,'beranda'],[389,1262,100,96,'pesan'],[515,1262,100,96,'saya']];
-  var BACK=[[20,52,72,72,'@kembali']];
-  var TAB=[[24,178,140,62,'absen'],[178,178,134,62,'jurnal'],[322,178,130,62,'nilai']];
-  function gabung(){var r=[];for(var i=0;i<arguments.length;i++)r=r.concat(arguments[i]);return r;}
-  function tab(k){return TAB.filter(function(t){return t[4]!==k;});}
-  function ubin(k,b,t){return [50+k*138,[482,656,808][b],118,136,t];}
+  /* Dibuat oleh demo-buat.js dari mode demo aplikasi; jangan disunting langsung.
+     Layar: t = tombol tetap, g = [atas, bawah, panjang isi yang digulir], s = tombol di isi itu.
+     Tombol: [kiri, atas, lebar, tinggi, tujuan, pesan], memakai ukuran gambar 629 x 1362. */
   var L={
-    beranda:gabung([[52,286,124,80,'absen'],[186,286,124,80,'jurnal'],[319,286,124,80,'nilai'],[452,286,124,80,'kelas-isi'],
-      ubin(0,0,'absen'),ubin(1,0,'jurnal'),ubin(2,0,'nilai'),ubin(3,0,'rekap'),ubin(0,1,'siswa'),ubin(1,1,'kelas'),ubin(2,1,'alat'),
-      ubin(0,2,'berkas'),ubin(1,2,'pengingat'),ubin(2,2,'persiapan')],MENU),
-    kelas:gabung([[24,218,580,186,'kelas-isi'],[24,420,580,186,'kelas-isi'],[24,622,580,186,'kelas-isi']],MENU),
-    'kelas-isi':BACK,
-    absen:gabung(BACK,tab('absen'),[[312,496,288,720,'absen-tandai'],[392,410,216,68,'absen-lengkap','Siswa yang belum ditandai menjadi hadir.']]),
-    'absen-tandai':gabung(BACK,tab('absen'),[[392,410,216,68,'absen-lengkap','Siswa yang belum ditandai menjadi hadir.']]),
-    'absen-lengkap':gabung(BACK,tab('absen'),[[134,1258,470,88,'absen-simpan']]),
-    'absen-simpan':[[318,912,256,88,'jurnal','Tersimpan. Aplikasi lanjut ke Jurnal.'],[56,912,256,88,'absen-lengkap']],
-    jurnal:gabung(BACK,tab('jurnal'),[[18,1258,592,88,'kelas','Jurnal tersimpan.']]),
-    nilai:gabung(BACK,tab('nilai'),[[18,1258,592,88,'kelas','Nilai tersimpan.']]),
-    rekap:BACK,
-    siswa:BACK,
-    berkas:BACK,
-    pengingat:BACK,
-    persiapan:BACK,
-    alat:gabung(BACK,[[324,412,284,230,'roda']]),
-    roda:gabung(BACK,[[18,1258,592,88,'@putar'],[80,230,470,470,'@putar']]),
-    'roda-putar':[],
-    'roda-hasil':gabung(BACK,[[18,1258,592,88,'@putar']]),
-    jadwal:MENU,
-    pesan:MENU,
-    saya:MENU
+    "rekap":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1262,288,80,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[330,1266,111,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[460,1266,140,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[26,278,578,77,"rekap-pilih"]]},
+    "rekap-pilih":{"t":[[26,371,578,77,"rekap"],[26,448,578,77,"rekap-jurnal"],[26,525,578,77,"rekap-nilai"],[26,601,578,77,"rekap-siswa"]]},
+    "rekap-jurnal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1262,288,80,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[330,1266,111,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[460,1266,140,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."]],"g":[243,1245,1474],"s":[[26,35,578,77,"rekap-pilih"]]},
+    "rekap-nilai":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1262,288,80,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[330,1266,111,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[460,1266,140,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."]],"g":[243,1245,1474],"s":[[26,35,578,77,"rekap-pilih"]]},
+    "rekap-siswa":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1262,288,80,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[330,1266,111,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."],[460,1266,140,74,"@pesan","Di aplikasi, laporan contoh disimpan atau dicetak dengan tulisan CONTOH."]],"g":[243,1245,1446],"s":[[26,35,578,77,"rekap-pilih"]]},
+    "format":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"]],"g":[243,1362,1259],"s":[[26,22,578,382,"format-hadir"],[26,424,578,382,"format-hadir","Contoh yang ditampilkan: Daftar Hadir."],[26,825,578,382,"format-hadir","Contoh yang ditampilkan: Daftar Hadir."]]},
+    "format-hadir":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"]],"g":[243,1245,1185],"s":[]},
+    "kelas-a":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[194,270,134,64,"kelas-a-hadir"],[328,270,134,64,"kelas-a-jurnal"],[461,270,134,64,"kelas-a-nilai"]]},
+    "kelas-a-hadir":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-a"],[328,270,134,64,"kelas-a-jurnal"],[461,270,134,64,"kelas-a-nilai"]]},
+    "kelas-a-jurnal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-a"],[194,270,134,64,"kelas-a-hadir"],[461,270,134,64,"kelas-a-nilai"]],"g":[349,1362,1086],"s":[]},
+    "kelas-a-nilai":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-a"],[194,270,134,64,"kelas-a-hadir"],[328,270,134,64,"kelas-a-jurnal"]]},
+    "kelas-b":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[194,270,134,64,"kelas-b-hadir"],[328,270,134,64,"kelas-b-jurnal"],[461,270,134,64,"kelas-b-nilai"]]},
+    "kelas-b-hadir":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-b"],[328,270,134,64,"kelas-b-jurnal"],[461,270,134,64,"kelas-b-nilai"]]},
+    "kelas-b-jurnal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-b"],[194,270,134,64,"kelas-b-hadir"],[461,270,134,64,"kelas-b-nilai"]]},
+    "kelas-b-nilai":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-b"],[194,270,134,64,"kelas-b-hadir"],[328,270,134,64,"kelas-b-jurnal"]]},
+    "kelas-c":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[194,270,134,64,"kelas-c-hadir"],[328,270,134,64,"kelas-c-jurnal"],[461,270,134,64,"kelas-c-nilai"]]},
+    "kelas-c-hadir":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-c"],[328,270,134,64,"kelas-c-jurnal"],[461,270,134,64,"kelas-c-nilai"]]},
+    "kelas-c-jurnal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-c"],[194,270,134,64,"kelas-c-hadir"],[461,270,134,64,"kelas-c-nilai"]],"g":[349,1362,1086],"s":[]},
+    "kelas-c-nilai":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[34,270,160,64,"kelas-c"],[194,270,134,64,"kelas-c-hadir"],[328,270,134,64,"kelas-c-jurnal"]]},
+    "absen":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[170,266,144,61,"jurnal"],[314,266,144,61,"nilai"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[26,1259,93,86,"kunci-pindai"],[134,1259,469,80,"@simpan-absen"]],"g":[339,1242,1222],"s":[[392,162,218,70,"@sisanya"],[314,253,51,54,"@status:0:H"],[371,253,51,54,"@status:0:S"],[429,253,51,54,"@status:0:I"],[486,253,51,54,"@status:0:A"],[544,253,51,54,"@status:0:B"],[314,328,51,54,"@status:1:H"],[371,328,51,54,"@status:1:S"],[429,328,51,54,"@status:1:I"],[486,328,51,54,"@status:1:A"],[544,328,51,54,"@status:1:B"],[314,403,51,54,"@status:2:H"],[371,403,51,54,"@status:2:S"],[429,403,51,54,"@status:2:I"],[486,403,51,54,"@status:2:A"],[544,403,51,54,"@status:2:B"],[314,478,51,54,"@status:3:H"],[371,478,51,54,"@status:3:S"],[429,478,51,54,"@status:3:I"],[486,478,51,54,"@status:3:A"],[544,478,51,54,"@status:3:B"],[314,554,51,54,"@status:4:H"],[371,554,51,54,"@status:4:S"],[429,554,51,54,"@status:4:I"],[486,554,51,54,"@status:4:A"],[544,554,51,54,"@status:4:B"],[314,629,51,54,"@status:5:H"],[371,629,51,54,"@status:5:S"],[429,629,51,54,"@status:5:I"],[486,629,51,54,"@status:5:A"],[544,629,51,54,"@status:5:B"],[314,704,51,54,"@status:6:H"],[371,704,51,54,"@status:6:S"],[429,704,51,54,"@status:6:I"],[486,704,51,54,"@status:6:A"],[544,704,51,54,"@status:6:B"],[314,779,51,54,"@status:7:H"],[371,779,51,54,"@status:7:S"],[429,779,51,54,"@status:7:I"],[486,779,51,54,"@status:7:A"],[544,779,51,54,"@status:7:B"],[314,854,51,54,"@status:8:H"],[371,854,51,54,"@status:8:S"],[429,854,51,54,"@status:8:I"],[486,854,51,54,"@status:8:A"],[544,854,51,54,"@status:8:B"],[314,930,51,54,"@status:9:H"],[371,930,51,54,"@status:9:S"],[429,930,51,54,"@status:9:I"],[486,930,51,54,"@status:9:A"],[544,930,51,54,"@status:9:B"],[314,1005,51,54,"@status:10:H"],[371,1005,51,54,"@status:10:S"],[429,1005,51,54,"@status:10:I"],[486,1005,51,54,"@status:10:A"],[544,1005,51,54,"@status:10:B"],[314,1080,51,54,"@status:11:H"],[371,1080,51,54,"@status:11:S"],[429,1080,51,54,"@status:11:I"],[486,1080,51,54,"@status:11:A"],[544,1080,51,54,"@status:11:B"]]},
+    "kunci-pindai":{"t":[[67,854,201,74,"@kembali"],[288,851,277,80,"kode"],[157,954,315,64,"@daftar"]]},
+    "pilih-kelas":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,474,578,77,"absen"],[26,550,578,77,"@pesan","Di contoh web ini, presensi dicoba di kelas X A."],[26,397,578,77,"@pesan","Di contoh web ini, presensi dicoba di kelas X A."]]},
+    "jurnal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[314,266,144,61,"nilai"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[19,1262,590,80,"@pesan","Isi materi terlebih dahulu: ketuk kotak Materi."]],"g":[339,1248,1510],"s":[[38,1184,552,115,"kunci-foto"],[38,446,552,118,"jurnal-isi","Jurnal diisi dengan contoh."],[38,827,552,157,"jurnal-isi","Jurnal diisi dengan contoh."],[38,1003,552,118,"jurnal-isi","Jurnal diisi dengan contoh."],[38,627,122,53,"jurnal-isi","Jurnal diisi dengan contoh."],[172,627,107,53,"jurnal-isi","Jurnal diisi dengan contoh."],[290,627,155,53,"jurnal-isi","Jurnal diisi dengan contoh."],[38,691,158,53,"jurnal-isi","Jurnal diisi dengan contoh."],[208,691,135,53,"jurnal-isi","Jurnal diisi dengan contoh."],[354,691,186,53,"jurnal-isi","Jurnal diisi dengan contoh."],[38,755,139,53,"jurnal-isi","Jurnal diisi dengan contoh."],[189,755,78,53,"jurnal-isi","Jurnal diisi dengan contoh."],[38,275,95,53,"jurnal-isi","Jurnal diisi dengan contoh."],[145,275,95,53,"jurnal-isi","Jurnal diisi dengan contoh."],[252,275,95,53,"jurnal-isi","Jurnal diisi dengan contoh."],[358,275,95,53,"jurnal-isi","Jurnal diisi dengan contoh."]]},
+    "kunci-foto":{"t":[[67,873,201,74,"@kembali"],[288,870,277,80,"kode"],[157,972,315,64,"@daftar"]]},
+    "jurnal-isi":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[314,266,144,61,"nilai"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[19,1262,590,80,"@simpan-jurnal"]],"g":[339,1248,1510],"s":[[38,1184,552,115,"kunci-foto"]]},
+    "jurnal-akhir":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,474,578,77,"absen"],[26,550,578,77,"@pesan","Di contoh web ini, presensi dicoba di kelas X A."],[26,397,578,77,"@pesan","Di contoh web ini, presensi dicoba di kelas X A."]]},
+    "siswa":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[22,1262,584,74,"@pesan","Kartu siswa contoh dapat dicetak di aplikasinya."]],"g":[530,1242,2317],"s":[[19,6,179,179,"profil"]]},
+    "profil":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]],"g":[221,1362,1170],"s":[[225,316,178,59,"kunci-siswa"],[231,29,166,166,"kunci-foto"]]},
+    "kunci-siswa":{"t":[[67,891,201,74,"@kembali"],[288,888,277,80,"kode"],[157,990,315,64,"@daftar"]]},
+    "alat":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,501,281,229,"kelompok"],[322,501,281,229,"roda"],[26,746,281,229,"waktu"]]},
+    "kelompok":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[22,1259,281,74,"kelompok-2"],[322,1256,287,80,"@pesan","Pembagian kelompok tersimpan."]]},
+    "kelompok-2":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[22,1259,281,74,"kelompok"],[322,1256,287,80,"@pesan","Pembagian kelompok tersimpan."]]},
+    "waktu":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[322,1256,287,80,"@pesan","Hitung mundur berjalan di aplikasinya."]]},
+    "roda":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[19,1256,590,80,"@putar"]]},
+    "roda-putar":{"t":[]},
+    "roda-hasil":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[19,1256,590,80,"@putar"]]},
+    "roda-hasil-2":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[19,1256,590,80,"@pesan","Begitu seterusnya sampai semua siswa terpilih."]]},
+    "olah":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1262,578,80,"konversi"]],"g":[243,1245,1558],"s":[]},
+    "konversi":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[29,1266,160,74,"@kembali"],[208,1262,395,80,"konversi-hasil"]]},
+    "konversi-hasil":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"]],"g":[243,1245,1152],"s":[]},
+    "orang-tua":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,456,245,61,"orang-tua-isi","Contoh yang ditampilkan: Undangan pertemuan."],[283,456,273,61,"orang-tua-isi"],[26,546,264,61,"orang-tua-isi","Contoh yang ditampilkan: Undangan pertemuan."],[302,546,262,61,"orang-tua-isi","Contoh yang ditampilkan: Undangan pertemuan."],[26,1253,578,80,"@pesan","Ketuk salah satu contoh pesan terlebih dahulu."]]},
+    "orang-tua-isi":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,1253,578,80,"orang-tua-tujuan"]]},
+    "orang-tua-tujuan":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"]],"g":[243,1362,1917],"s":[]},
+    "nilai":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[170,266,144,61,"jurnal"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[221,878,187,74,"@angka:0"],[24,622,187,74,"@angka:1"],[221,622,187,74,"@angka:2"],[418,622,187,74,"@angka:3"],[24,706,187,74,"@angka:4"],[221,706,187,74,"@angka:5"],[418,706,187,74,"@angka:6"],[24,789,187,74,"@angka:7"],[221,789,187,74,"@angka:8"],[418,789,187,74,"@angka:9"],[24,878,187,74,"@hapus"],[418,872,187,80,"@lanjut:nilai-1"],[26,1259,578,80,"@simpan-nilai"]]},
+    "nilai-1":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[170,266,144,61,"jurnal"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[221,878,187,74,"@angka:0"],[24,622,187,74,"@angka:1"],[221,622,187,74,"@angka:2"],[418,622,187,74,"@angka:3"],[24,706,187,74,"@angka:4"],[221,706,187,74,"@angka:5"],[418,706,187,74,"@angka:6"],[24,789,187,74,"@angka:7"],[221,789,187,74,"@angka:8"],[418,789,187,74,"@angka:9"],[24,878,187,74,"@hapus"],[418,872,187,80,"@lanjut:nilai-2"],[26,1259,578,80,"@simpan-nilai"]]},
+    "nilai-2":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[170,266,144,61,"jurnal"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[221,878,187,74,"@angka:0"],[24,622,187,74,"@angka:1"],[221,622,187,74,"@angka:2"],[418,622,187,74,"@angka:3"],[24,706,187,74,"@angka:4"],[221,706,187,74,"@angka:5"],[418,706,187,74,"@angka:6"],[24,789,187,74,"@angka:7"],[221,789,187,74,"@angka:8"],[418,789,187,74,"@angka:9"],[24,878,187,74,"@hapus"],[418,872,187,80,"@lanjut:nilai-3"],[26,1259,578,80,"@simpan-nilai"]]},
+    "nilai-3":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[170,266,144,61,"jurnal"],[459,266,144,61,"lama"],[530,144,64,64,"pilih-kelas"],[221,878,187,74,"@angka:0"],[24,622,187,74,"@angka:1"],[221,622,187,74,"@angka:2"],[418,622,187,74,"@angka:3"],[24,706,187,74,"@angka:4"],[221,706,187,74,"@angka:5"],[418,706,187,74,"@angka:6"],[24,789,187,74,"@angka:7"],[221,789,187,74,"@angka:8"],[418,789,187,74,"@angka:9"],[24,878,187,74,"@hapus"],[418,872,187,80,"@pesan","Begitu seterusnya sampai siswa ke-12."],[26,1259,578,80,"@simpan-nilai"]]},
+    "lama":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[26,266,144,61,"absen"],[170,266,144,61,"jurnal"],[314,266,144,61,"nilai"],[530,144,64,64,"pilih-kelas"]],"g":[339,1362,1416],"s":[]},
+    "pengingat":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"],[19,1272,188,64,"tambah-ulangan"],[220,1272,188,64,"tambah-rapat"],[421,1272,188,64,"tambah-lain"],[471,801,120,64,"tambah-lain"]]},
+    "tambah-ulangan":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]],"g":[221,1253,1112],"s":[]},
+    "tambah-rapat":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "tambah-lain":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "persiapan":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[22,144,64,64,"@kembali"]],"g":[243,1362,2226],"s":[[26,1243,578,115,"siap-kelas"],[26,1360,578,115,"siap-mapel"],[26,1477,578,115,"siswa"],[26,1594,578,115,"jadwal"],[26,1710,578,115,"siap-tp"],[26,1827,578,120,"siap-jenis"]]},
+    "siap-kelas":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "siap-mapel":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "siap-tp":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "siap-jenis":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]],"g":[221,1362,1181],"s":[]},
+    "jadwal-tambah":{"t":[[275,981,102,64,"@kembali"],[390,977,137,72,"@pesan","Pilih jam mulai dan selesai terlebih dahulu."]]},
+    "beranda":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"]],"g":[131,1234,2111],"s":[[542,26,64,64,"pesan"],[38,437,138,138,"absen"],[176,437,138,138,"jurnal"],[314,437,138,138,"nilai"],[452,437,138,162,"rekap"],[38,612,138,138,"siswa"],[176,612,138,138,"kelas"],[314,612,138,138,"alat"],[452,612,138,138,"olah"],[38,763,138,138,"kunci-berkas"],[176,763,138,138,"pengingat"],[314,763,138,138,"persiapan"],[452,763,138,138,"kunci-perangkat"],[38,1000,138,138,"orang-tua"],[176,1000,138,138,"format"],[53,246,124,78,"absen"],[186,246,124,78,"jurnal"],[319,246,124,78,"nilai"],[452,246,124,78,"kelas-a"]],"nav":1},
+    "kunci-berkas":{"t":[[67,873,201,74,"@kembali"],[288,870,277,80,"kode"],[157,972,315,64,"@daftar"]]},
+    "kunci-perangkat":{"t":[[67,873,201,74,"@kembali"],[288,870,277,80,"kode"],[157,972,315,64,"@daftar"]]},
+    "lembar":{"t":[[400,50,219,74,"kode"],[29,1026,571,102,"@ulang"],[29,1130,571,102,"@pesan","Contoh guru kelas SD dapat dicoba di aplikasinya."],[29,1234,571,102,"@keluar"]]},
+    "kode":{"t":[[6,48,77,77,"@kembali"],[54,719,520,90,"@pesan","Kode pemakaian dimasukkan di aplikasi yang sudah dipasang."],[54,831,520,80,"@pesan","Kode pemakaian dimasukkan di aplikasi yang sudah dipasang."],[58,939,514,74,"@daftar"]]},
+    "kelas":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[26,307,578,186,"kelas-a"],[26,509,578,186,"kelas-b"],[26,710,578,186,"kelas-c"]],"nav":1},
+    "jadwal":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[514,1118,90,90,"jadwal-tambah"]],"g":[246,1234,1155],"s":[],"nav":1},
+    "pesan":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"]],"nav":1},
+    "saya":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[26,506,182,133,"data-saya"],[223,506,182,158,"kunci-server"],[421,506,182,158,"tentang"]],"nav":1},
+    "kunci-server":{"t":[[67,873,201,74,"@kembali"],[288,870,277,80,"kode"],[157,972,315,64,"@daftar"]]},
+    "tentang":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[6,138,77,77,"@kembali"]]},
+    "data-saya":{"t":[[0,50,400,74,"lembar"],[400,50,219,74,"kode"],[32,141,64,64,"@kembali"]],"g":[240,1362,5082],"s":[[19,432,590,102,"kunci-foto"],[19,2466,590,128,"persiapan"],[19,3075,590,128,"kunci-cadangan"],[19,3205,590,128,"kunci-cadangan"]]},
+    "kunci-cadangan":{"t":[[67,873,201,74,"@kembali"],[288,870,277,80,"kode"],[157,972,315,64,"@daftar"]]}
   };
-  var BASIS='img/';
-  var gambar=document.getElementById('gambar'),wadah=document.getElementById('titik'),
-      layar=document.getElementById('layar'),pesan=document.getElementById('pesan');
-  var riwayat=[],kini='beranda',timer=null,timerPesan=null;
-  Object.keys(L).forEach(function(k){var i=new Image();i.src=BASIS+k+'.jpg';});
+  var WARNA={"atas":131,"status":[55,58],"hitung":[116,42],"penuh":[159,78],"aktif":[1242],"angka":[472,524,112,56]};
+  var NAMA=["Ayu Wibowo","Bunga Hidayat","Candra Handayani","Citra Saputra","Citra Wibowo","Fitri Hidayat","Gita Saputra","Kirana Wospakrik","Krisna Wibowo","Lukman Handayani","Rizky Kusuma","Tiara Firdaus"];
+  /* Ubah menjadi true bila pendaftaran dibuka. */
+  var DAFTAR=false;
+  var W=629,H=1362,BASIS='img/';
+  var MENU=[[14,1262,100,96,'kelas'],[139,1262,100,96,'jadwal'],[262,1230,106,130,'beranda'],[389,1262,100,96,'pesan'],[515,1262,100,96,'saya']];
+  var KET={H:['Hadir','#1B7F45','#E3F3EA'],S:['Sakit','#7A5200','#FFF0C2'],I:['Izin','#1F5FB0','#E5EEF9'],A:['Alpa','#C0322B','#FDE8E6'],B:['Bolos','#7A3BA8','#F1E6F8']};
+  var isi=document.getElementById('isi'),layar=document.getElementById('layar'),pesan=document.getElementById('pesan');
+  var riwayat=[],kini='',giliran=0,timer=null,timerPesan=null,timerSorot=null,status={},angka={},gulirAbsen=0;
 
+  function el(k,kelas,induk){var e=document.createElement(k);if(kelas)e.className=kelas;if(induk)induk.appendChild(e);return e;}
+  function px(n){return 'calc('+n+'*var(--s))';}
+  function letak(e,x,y,w,h){e.style.left=px(x);e.style.top=px(y);e.style.width=px(w);e.style.height=px(h);return e;}
+  function gambar(n){return BASIS+n+'.webp';}
   function tampilPesan(t){
     pesan.textContent=t;pesan.classList.add('ada');
-    clearTimeout(timerPesan);timerPesan=setTimeout(function(){pesan.classList.remove('ada');},2200);
+    clearTimeout(timerPesan);timerPesan=setTimeout(function(){pesan.classList.remove('ada');},2600);
   }
-  function gambarLayar(id){
-    kini=id;gambar.src=BASIS+id+'.jpg';wadah.innerHTML='';
-    L[id].forEach(function(s){
-      var d=document.createElement('div');d.className='titik';
-      d.style.left=(s[0]/W*100)+'%';d.style.top=(s[1]/H*100)+'%';
-      d.style.width=(s[2]/W*100)+'%';d.style.height=(s[3]/H*100)+'%';
-      d.addEventListener('click',function(e){e.stopPropagation();ketuk(s);});
-      wadah.appendChild(d);
+  function hapusPesan(){clearTimeout(timerPesan);pesan.classList.remove('ada');}
+  function sorot(){
+    layar.classList.remove('tampak');void layar.offsetWidth;layar.classList.add('tampak');
+    clearTimeout(timerSorot);timerSorot=setTimeout(function(){layar.classList.remove('tampak');},1150);
+  }
+
+  var dimuat={};
+  function muat(n){
+    if(!dimuat[n])dimuat[n]=new Promise(function(ya){var i=new Image();i.onload=function(){ya();};i.onerror=function(){delete dimuat[n];ya();};i.src=gambar(n);});
+    return dimuat[n];
+  }
+  function siapkan(id){var a=[muat(id)];if(id==='absen')a.push(muat('status'),muat('absen-aktif'),muat('absen-penuh'));if(L[id].g)a.push(muat(id+'-g'));return Promise.all(a);}
+  /* Layar tetangga diunduh satu per satu di belakang, supaya layar yang diketuk tetap didahulukan. */
+  var antrean=[],jalan=false;
+  function lanjutUnduh(){
+    if(jalan||!antrean.length)return;
+    jalan=true;muat(antrean.shift()).then(function(){jalan=false;lanjutUnduh();});
+  }
+  function siapkanTujuan(id){
+    var d={},a=[];
+    L[id].t.concat(L[id].s||[],L[id].nav?MENU:[]).forEach(function(s){var k=s[4].replace(/^@lanjut:/,'');if(L[k])d[k]=1;});
+    if(id==='absen')d.jurnal=1;
+    if(id==='roda'){d['roda-putar']=1;d['roda-hasil']=1;}
+    if(id==='jurnal-isi')d['jurnal-akhir']=1;
+    if(d.absen)a=['status','absen-aktif','absen-penuh'];
+    Object.keys(d).forEach(function(k){a.push(k);if(L[k].g)a.push(k+'-g');});
+    antrean=a.filter(function(n){return !dimuat[n];}).concat(antrean.filter(function(n){return a.indexOf(n)<0&&!dimuat[n];}));
+    lanjutUnduh();
+  }
+
+  function tombol(s,induk){
+    var b=letak(el('button','titik',induk),s[0],s[1],s[2],s[3]);
+    b.type='button';b.setAttribute('aria-label',(s[5]||s[4]).replace(/[@:-]/g,' ').trim());
+    b.addEventListener('click',function(e){e.stopPropagation();ketuk(s);});
+    return b;
+  }
+  /* Layar baru baru ditampilkan setelah gambarnya selesai diunduh, supaya tidak berkedip. */
+  function tampil(id){
+    var g=++giliran,lama=setTimeout(function(){lama=0;tampilPesan('Sedang memuat.');},700);kini=id;
+    siapkan(id).then(function(){
+      if(!lama)hapusPesan();
+      clearTimeout(lama);
+      if(g===giliran){susun(id);siapkanTujuan(id);}
     });
   }
-  function pergi(id,catat){
-    clearTimeout(timer);
-    if(catat!==false&&id!==kini)riwayat.push(kini);
-    if(id==='beranda')riwayat=[];
-    gambarLayar(id);
-  }
-  function putar(){
-    gambarLayar('roda-putar');
-    timer=setTimeout(function(){gambarLayar('roda-hasil');},1800);
-  }
-  function ketuk(s){
-    var t=s[4];
-    if(s[5])tampilPesan(s[5]);
-    if(t==='@kembali'){
-      if(kini==='roda-hasil'||kini==='roda-putar'){riwayat=riwayat.filter(function(x){return x.indexOf('roda')!==0;});}
-      var b=riwayat.pop();pergi(b||'beranda',false);return;
+  function susun(id){
+    var l=L[id],i,dalam=null;
+    isi.textContent='';
+    i=el('img','',isi);i.alt='';i.src=gambar(id);
+    if(l.g){
+      var v=el('div','gulir',isi);v.style.top=px(l.g[0]);v.style.height=px(l.g[1]-l.g[0]);v.tabIndex=-1;
+      dalam=el('div','',v);dalam.style.height=px(l.g[2]);
+      i=el('img','',dalam);i.alt='';i.src=gambar(id+'-g');
+      l.s.forEach(function(s){tombol(s,dalam);});
+      if(id==='absen'){v.scrollTop=gulirAbsen;v.addEventListener('scroll',function(){gulirAbsen=v.scrollTop;});}
     }
-    if(t==='@putar'){if(kini==='roda'){riwayat.push('roda');}putar();return;}
+    if(l.nav){
+      ['bilah','beranda'].forEach(function(k){el('div',k,isi).style.backgroundImage='url('+gambar(id)+')';});
+      MENU.forEach(function(s){if(s[4]!==id)tombol(s,isi);});
+    }
+    l.t.forEach(function(s){tombol(s,isi);});
+    if(id==='absen')susunAbsen(dalam);
+    if(nomorNilai(id)>=0)susunNilai(nomorNilai(id));
+  }
+
+  /* Layar sekelompok saling mengganti: tombol kembali melewati semuanya. */
+  function kelompok(id){
+    var m=/^(absen|jurnal|nilai|lama|pilih-kelas)/.exec(id);if(m)return 'mengajar';
+    m=/^(kelas-[abc]|rekap|kelompok|roda|orang-tua-tujuan|kunci|kode)/.exec(id);return m?m[0]:id;
+  }
+  function pergi(id){
+    clearTimeout(timer);
+    if(id==='beranda'){riwayat=[];}
+    else if(L[id].nav){riwayat=['beranda'];}
+    else if(kini!==id&&kelompok(kini)!==kelompok(id))riwayat.push(kini);
+    tampil(id);
+  }
+  function mundur(){clearTimeout(timer);tampil(riwayat.pop()||'beranda');}
+  function ketuk(s){
+    var t=s[4],p=t.split(':');
+    hapusPesan();
+    if(s[5])tampilPesan(s[5]);
+    switch(p[0]){
+      case '@pesan':return;
+      case '@kembali':return mundur();
+      case '@daftar':if(DAFTAR)location.href='../daftar.html#adm';else tampilPesan('Pendaftaran belum dibuka.');return;
+      case '@ulang':status={};angka={};gulirAbsen=0;tampilPesan('Data contoh sudah kembali seperti semula.');return pergi('beranda');
+      case '@keluar':tampilPesan('Ini contoh di web. Tutup dengan tombol Kembali ke halaman utama.');return;
+      case '@status':status[p[1]]=p[2];return segarkanAbsen();
+      case '@sisanya':NAMA.forEach(function(_,i){if(!status[i])status[i]='H';});return segarkanAbsen();
+      case '@simpan-absen':return simpanAbsen();
+      case '@simpan-jurnal':return simpanJurnal();
+      case '@angka':return ketikAngka(p[1]);
+      case '@hapus':var h=nomorNilai(kini);angka[h]=(angka[h]||'').slice(0,-1);return susunNilai(h);
+      case '@lanjut':if(!angka[nomorNilai(kini)])return tampilPesan('Ketuk angkanya terlebih dahulu.');return pergi(p[1]);
+      case '@simpan-nilai':return simpanNilai();
+      case '@putar':return putar();
+    }
     pergi(t);
   }
-  layar.addEventListener('click',function(){tampilPesan('Bagian ini hanya contoh. Ketuk area yang berkedip kuning.');});
+
+  /* ---- Presensi ---- */
+  var bagianAbsen=null;
+  function hitung(){var n={H:0,S:0,I:0,A:0,B:0,isi:0};NAMA.forEach(function(_,i){if(status[i]){n[status[i]]++;n.isi++;}});return n;}
+  function susunAbsen(dalam){
+    bagianAbsen=el('div','',dalam);bagianAbsen.style.pointerEvents='none';
+    var a=el('div','tutup',isi);a.id='aktif';letak(a,0,WARNA.aktif[0],W,H-WARNA.aktif[0]);
+    a.style.backgroundImage='url('+gambar('absen-aktif')+')';a.style.backgroundSize='100% 100%';
+    segarkanAbsen();
+  }
+  function segarkanAbsen(){
+    if(!bagianAbsen||kini!=='absen')return;
+    var n=hitung(),k='HSIAB',h;
+    bagianAbsen.textContent='';
+    L.absen.s.forEach(function(s){
+      var p=s[4].split(':');if(p[0]!=='@status'||status[p[1]]!==p[2])return;
+      var d=letak(el('div','tanda',bagianAbsen),s[0]-2,s[1]-2,WARNA.status[0],WARNA.status[1]);
+      d.style.backgroundImage='url('+gambar('status')+')';d.style.backgroundSize='500% 100%';
+      d.style.backgroundPosition=(k.indexOf(p[2])*25)+'% 0';
+    });
+    if(!n.isi){document.getElementById('aktif').style.display='none';return;}
+    document.getElementById('aktif').style.display='';
+    h=letak(el('div','hitung',bagianAbsen),18,WARNA.hitung[0],592,WARNA.hitung[1]);h.style.paddingLeft=px(9);
+    k.split('').forEach(function(x){var s=el('span','',h),b=el('b','',s);b.textContent=n[x];b.style.color=KET[x][1];s.appendChild(document.createTextNode(KET[x][0]));});
+    if(n.isi===NAMA.length){
+      var d=letak(el('div','tutup',bagianAbsen),0,WARNA.penuh[0],W,WARNA.penuh[1]);
+      d.style.backgroundImage='url('+gambar('absen-penuh')+')';d.style.backgroundSize='100% 100%';
+    }else{
+      h=letak(el('div','belum',bagianAbsen),26,WARNA.penuh[0]+WARNA.penuh[1]/2-20,350,40);
+      h.textContent=(NAMA.length-n.isi)+' siswa belum diabsen';
+    }
+  }
+  function sebutBelum(b){
+    var n=b.length,s=n>4?b.slice(0,3).join(', ')+', dan '+(n-3)+' siswa lain':n===1?b[0]:b.slice(0,-1).join(', ')+(n>2?',':'')+' dan '+b[n-1];
+    return s+' belum diberi keterangan. Apakah '+(n===1?'siswa ini':n===2?'keduanya':'semuanya')+' hadir?';
+  }
+  function simpanAbsen(){
+    var n=hitung(),belum=NAMA.filter(function(_,i){return !status[i];});
+    if(!n.isi)return tampilPesan('Belum ada siswa yang diabsen. Ketuk Sisanya hadir bila semuanya hadir.');
+    jendela({
+      judul:belum.length?belum.length+' siswa belum diabsen':'Simpan presensi?',
+      besar:belum.length?'':'X A',
+      sub:belum.length?sebutBelum(belum)+'\nX A, Fisika, pertemuan ke-6\n23 Desember 2026':'Fisika, pertemuan ke-6\n23 Desember 2026',
+      kotak:'HSIAB'.split('').filter(function(x){return x!=='B'||n.B;}).map(function(x){return [x==='H'?n.H+belum.length:n[x],KET[x][0],KET[x][1],KET[x][2]];}),
+      kepala:'TIDAK HADIR',
+      baris:NAMA.map(function(x,i){return [x,status[i]];}).filter(function(x){return x[1]&&x[1]!=='H';}).map(function(x){return [x[0],KET[x[1]][0],KET[x[1]][1]];}),
+      ya:belum.length?'Hadir, simpan':'Simpan',
+      kerja:function(){NAMA.forEach(function(_,i){if(!status[i])status[i]='H';});tampilPesan('Presensi tersimpan. Lanjut mengisi jurnal.');pergi('jurnal');}
+    });
+  }
+  function simpanJurnal(){
+    var n=hitung(),r=[['Materi','Hukum Newton tentang gerak'],['Kegiatan','Metode: Praktikum. Percobaan dengan mobil mainan, lalu diskusi.'],['Jam','2 JP']];
+    if(n.isi)r.push(['Hadir',n.H+' dari '+NAMA.length+' siswa']);
+    jendela({judul:'Simpan jurnal?',besar:'X A',sub:'Fisika, pertemuan ke-6\n23 Desember 2026',isian:r,ya:'Simpan',
+      kerja:function(){tampilPesan('Jurnal tersimpan.');riwayat=['beranda'];tampil('jurnal-akhir');}});
+  }
+
+  /* ---- Nilai ---- */
+  function nomorNilai(id){var m=/^nilai(?:-(\d))?$/.exec(id);return m?+(m[1]||0):-1;}
+  function susunNilai(i){
+    var a=document.getElementById('angka');if(a)a.remove();
+    if(!angka[i])return;
+    a=letak(el('div','angka',isi),WARNA.angka[0],WARNA.angka[1],WARNA.angka[2],WARNA.angka[3]);a.id='angka';a.textContent=angka[i];
+  }
+  function ketikAngka(x){
+    var i=nomorNilai(kini),b=(angka[i]||'')+x;
+    if(+b>100)return tampilPesan('Nilai paling tinggi 100.');
+    angka[i]=String(+b);susunNilai(i);
+  }
+  function simpanNilai(){
+    var ada=[],kosong=[];
+    NAMA.forEach(function(n,i){if(angka[i])ada.push(+angka[i]);else kosong.push(n);});
+    if(!ada.length)return tampilPesan('Belum ada nilai yang diisi.');
+    var r=ada.reduce(function(a,b){return a+b;},0)/ada.length;
+    var baris=kosong.slice(0,5).map(function(n){return [n,'Kosong','#5B6878'];});
+    if(kosong.length>5)baris.push(['dan '+(kosong.length-5)+' lainnya','','']);
+    jendela({judul:'Simpan nilai?',besar:'X A',sub:'Tugas (bobot 20%)\n23 Desember 2026',
+      kotak:[[ada.length,'Terisi','#1F5FB0','#E5EEF9'],[r.toFixed(1).replace('.',',').replace(',0',''),'Rata-rata','#1B7F45','#E3F3EA'],[kosong.length,'Belum','#9A5B00','#FFF0D9']],
+      kepala:'BELUM DINILAI',baris:baris,ya:'Simpan',kerja:function(){tampilPesan('Nilai tersimpan.');}});
+  }
+
+  /* ---- Roda undian ---- */
+  function putar(){
+    var lagi=kini==='roda-hasil';
+    tampil('roda-putar');
+    clearTimeout(timer);timer=setTimeout(function(){tampil(lagi?'roda-hasil-2':'roda-hasil');},1800);
+  }
+
+  /* ---- Jendela sebelum menyimpan ---- */
+  function jendela(o){
+    hapusPesan();
+    var g=el('div','gelap',isi);g.style.top=px(WARNA.atas);
+    var j=el('div','jendela',g),k,r;j.setAttribute('role','dialog');
+    el('h2','',j).textContent=o.judul;
+    if(o.besar)el('div','besar',j).textContent=o.besar;
+    el('div','sub',j).textContent=o.sub;
+    if(o.kotak){k=el('div','kotak',j);o.kotak.forEach(function(x){var d=el('div','',k);d.style.background=x[3];d.style.color=x[2];el('b','',d).textContent=x[0];d.appendChild(document.createTextNode(x[1]));});}
+    if(o.baris&&o.baris.length){r=el('div','rinci',j);el('p','kepala',r).textContent=o.kepala;
+      o.baris.slice(0,6).forEach(function(x){var p=el('p','',r);el('span','',p).textContent=x[0];var b=el('b','',p);b.textContent=x[1];b.style.color=x[2];if(x[1]==='Kosong')b.style.fontWeight=400;});
+      if(o.baris.length>6)el('p','',r).textContent='dan '+(o.baris.length-6)+' siswa lain';}
+    if(o.isian){r=el('div','rinci isian',j);o.isian.forEach(function(x){var p=el('p','',r);el('span','',p).textContent=x[0];el('span','',p).textContent=x[1];});}
+    k=el('div','pilih',j);
+    var b=el('button','batal',k),y=el('button','ya',k);b.type=y.type='button';b.textContent='Periksa lagi';y.textContent=o.ya;
+    b.onclick=function(){g.remove();};y.onclick=function(){g.remove();o.kerja();};
+    g.addEventListener('click',function(e){e.stopPropagation();});
+  }
+
+  /* Bagian lain diketuk: jendela dan lembar ditutup seperti di aplikasi, selebihnya ditunjukkan yang dapat diketuk. */
+  layar.addEventListener('click',function(){
+    if(/^(kunci-|lembar$|jadwal-tambah$)/.test(kini))return mundur();
+    if(kini==='rekap-pilih')return tampil('rekap');
+    if(kini==='roda-putar')return;
+    tampilPesan('Bagian ini hanya bekerja di aplikasinya. Yang dapat dicoba ditandai kuning.');sorot();
+  });
   document.getElementById('saklar').addEventListener('click',function(){
-    var t=layar.classList.toggle('tampak');
-    this.textContent=t?'Sembunyikan kedipan':'Tunjukkan area ketuk';
+    var t=layar.classList.toggle('tetap');this.setAttribute('aria-pressed',t);
+    this.textContent=t?'Sembunyikan tanda ketuk':'Tunjukkan yang dapat diketuk';
   });
-  document.getElementById('unduh').addEventListener('click',function(){
-    location.href='../administrasi.html';
-  });
-  gambarLayar('beranda');
+  document.getElementById('pulang').addEventListener('click',function(){location.href='../administrasi.html';});
+  tampil('beranda');
 })();
 </script>
 </body>
