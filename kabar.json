@@ -1,21 +1,21 @@
 {
   "android": {
-    "versi": "2.18.1",
-    "kode": 108,
-    "ukuran": 43274392,
-    "sha256": "8796df2d9d260fe50933e05d38dbf7375aa257f307fec5afedb842dc67c70595",
-    "catatan": "Istilah Absen di aplikasi kini menjadi Presensi. Cara mengisinya tetap sama.\nBila Anda belum memasang 2.18.0: siswa yang belum diabsen berwarna putih, Bolos memiliki tombol sendiri, dan jadwal wajib diatur sebelum mengisi presensi dan jurnal.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.1/APK-Guru-v2.18.1.apk",
-    "diunggah": "2026-12-26"
+    "versi": "2.18.2",
+    "kode": 109,
+    "ukuran": 43007765,
+    "sha256": "20c25fb588365b0f776f369cfc9fcdf762440cec3f798d17c444809fba1a42d1",
+    "catatan": "Foto, PDF, dan Word di Berkas Saya kini dibuka dengan aplikasi yang tersedia di HP Anda.\nMenu Traktir Kopi dihapus.\nData Anda tidak berubah.\nBila Google Play Protect menyarankan pemindaian, pilih Pindai aplikasi.\nBila pemasangan gagal (versi 2.16.0 dan sebelumnya), unduh berkas APK melalui browser, lalu pasang di atas versi lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.2/APK-Guru-v2.18.2.apk",
+    "diunggah": "2026-12-27"
   },
   "windows": {
-    "versi": "2.18.1",
-    "kode": 108,
-    "ukuran": 19253971,
-    "sha256": "1ee8e91112f12f2327d3f2dacb8ebe3b7cad49df6d6637b5699e1c07aa078390",
-    "catatan": "Istilah Absen di aplikasi kini menjadi Presensi. Cara mengisinya tetap sama.\nBila Anda belum memasang 2.18.0: siswa yang belum diabsen berwarna putih, Bolos memiliki tombol sendiri, dan jadwal wajib diatur sebelum mengisi presensi dan jurnal.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
-    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.1/Administrasi-Guru-Windows-v2.18.1.zip",
-    "diunggah": "2026-12-26"
+    "versi": "2.18.2",
+    "kode": 109,
+    "ukuran": 19236940,
+    "sha256": "c1c82ac6b33154240e8de3e1ed0538fe76d6e972992e370ee69106704f806cf2",
+    "catatan": "Menu Traktir Kopi dihapus.\nDi HP dan tablet, berkas di Berkas Saya kini dibuka dengan aplikasi yang tersedia.\nData Anda tidak berubah.\nBila Anda menggunakan versi 2.16.0 atau sebelumnya, tombol pembaruan belum berfungsi. Unduh berkas zip melalui browser, lalu ganti isi folder aplikasi yang lama: github.com/hiddiq56-hash/administrasi-guru-digital/releases/latest",
+    "url": "https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/v2.18.2/Administrasi-Guru-Windows-v2.18.2.zip",
+    "diunggah": "2026-12-27"
   },
   "pengumuman": []
 }
