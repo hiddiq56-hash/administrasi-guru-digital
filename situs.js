@@ -57,4 +57,11 @@ else if(q('#terkait')){var tk=q('#terkait'),r2=function(){var a=cari(D.alat,tk.d
 
 /* tombol unduh: alamat berkas terbaru dibaca dari kabar.json; bila gagal, tombol membuka halaman unduhan GitHub */
 var tUnduh=qa('[data-unduh]');if(tUnduh.length&&window.fetch)fetch('kabar.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(k){tUnduh.forEach(function(e){var b=k[e.getAttribute('data-unduh')],u=b&&b.url;if(u&&u.indexOf('https://github.com/hiddiq56-hash/administrasi-guru-digital/releases/download/')===0)e.href=u})}).catch(function(){});
+
+/* halaman video-tutorial.html: ketuk satu baris, videonya diputar di layar; #3 langsung menyiapkan video ketiga */
+var lv=q('#layarv');if(lv){var br=qa('.vid a'),nv=0,tanda=function(n){nv=n;br.forEach(function(a,i){if(i===n)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})},
+ siap=function(n){tanda(n);lv.innerHTML='<img src="img/video/'+(n+1)+'.webp" width="480" height="853" alt=""><button type="button" aria-label="Putar Video"></button>'},
+ putar=function(n){tanda(n);lv.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+br[n].getAttribute('data-video')+'?autoplay=1&playsinline=1&rel=0" title="'+q('b',br[n]).textContent+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
+ lv.onclick=function(){putar(nv)};br.forEach(function(a,i){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();putar(i);var r=lv.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:Math.max(0,scrollY+r.top-90),behavior:'smooth'})})});
+ var pilih=function(){var n=+location.hash.slice(1);siap(n>0&&n<=br.length?n-1:0)};pilih();addEventListener('hashchange',pilih)}
 })();

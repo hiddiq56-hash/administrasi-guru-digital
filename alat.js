@@ -121,6 +121,7 @@ window.PORTAL = {
   ],
 
   kabar: [
+    { tanggal: '2026-12-28', alat: 'administrasi', isi: 'Tujuh video tutorial Administrasi Guru sudah dapat ditonton.' },
     { tanggal: '2026-12-25', alat: 'generator-soal', isi: 'Generator Soal kini terbuka untuk guru SMA.' },
     { tanggal: '2026-12-25', alat: 'modul-ajar',   isi: 'Modul ajar di Word kini rapi hingga tanda tangannya.' },
     { tanggal: '2026-12-24', alat: 'modul-ajar',   isi: 'Bloom atau SOLO? Kini Anda yang memilih taksonominya.' },
