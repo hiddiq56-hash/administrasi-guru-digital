@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pendaftaran Pengguna, Administrasi Guru Digital</title><meta name="description" content="Pendaftaran untuk memperoleh kode pemakaian aplikasi Administrasi Guru Digital."><link rel="icon" href="logo/logo-diqeast.png">
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pendaftaran, Diqeast Education</title><meta name="description" content="Satu formulir pendaftaran untuk Administrasi Guru, Modul Ajar, dan Generator Soal."><link rel="icon" href="logo/logo-diqeast.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="situs.css"></head><body>
 <header class="atas"><div class="w"><a class="merk" href="index.html"><img src="logo/logo-diqeast.png" alt="" width="192" height="192">Diqeast Education</a>
 <button class="garis3" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>
@@ -6,12 +6,20 @@
 <div class="turun"><button type="button" aria-expanded="false">Alat<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500l5 5 5-5"/></svg></button><div class="lembar tiga" data-menu="alat"></div></div>
 <div class="turun"><button type="button" aria-expanded="false">Untuk Siapa<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500l5 5 5-5"/></svg></button><div class="lembar satu" data-menu="peran"></div></div>
 <a href="index.html#kabar">Kabar</a><a href="index.html#bantuan">Bantuan</a><a class="tb" href="daftar.html">Daftar</a></nav></div></header>
-<main><div class="pita"><div class="w isian"><section><h1>Pendaftaran</h1><p class="p">Lengkapi formulir untuk memperoleh kode pemakaian aplikasi Administrasi Guru Digital.</p><ol class="lkh"><li><i>1</i><div><b>Pengajuan</b><p>Isi formulir dengan data yang benar.</p></div></li><li><i>2</i><div><b>Verifikasi</b><p>Data pendaftaran diperiksa oleh pengelola.</p></div></li><li><i>3</i><div><b>Pengiriman Kode</b><p>Kode dikirimkan melalui WhatsApp.</p></div></li><li><i>4</i><div><b>Aktivasi</b><p>Masukkan kode saat pertama kali membuka aplikasi.</p></div></li></ol><p class="p" style="font-size:15px"><b>Perlindungan Data.</b> Data pendaftaran hanya digunakan untuk verifikasi, pengiriman kode, dan bantuan. Data siswa tidak diminta.</p></section><section class="fk" aria-live="polite"><form id="f" novalidate><h2>Data Pendaftar</h2><div class="sp" id="petunjuk"><b>Petunjuk</b>Isian bertanda * wajib dilengkapi.</div>
+<main><div class="pita"><div class="w isian"><section><h1>Pendaftaran</h1><p class="p">Satu formulir untuk semua alat. Pilih yang Anda perlukan, lalu isi data satu kali.</p><ol class="lkh"><li><i>1</i><div><b>Pengajuan</b><p>Pilih alat dan isi formulir.</p></div></li><li><i>2</i><div><b>Verifikasi</b><p>Data pendaftaran diperiksa oleh pengelola.</p></div></li><li><i>3</i><div><b>Pemberitahuan</b><p>Alamat dan cara masuk dikirimkan melalui WhatsApp.</p></div></li><li><i>4</i><div><b>Mulai Menggunakan</b><p>Buka alat yang Anda pilih.</p></div></li></ol><p class="p" style="font-size:15px"><b>Perlindungan Data.</b> Data pendaftaran hanya digunakan untuk verifikasi, pengiriman cara masuk, dan bantuan. Data siswa dan kunci API tidak diminta.</p></section><section class="fk" aria-live="polite"><form id="f" novalidate><h2>Alat yang Diperlukan</h2><div class="sp" id="petunjuk"><b>Petunjuk</b>Boleh memilih lebih dari satu.</div>
 <div class="sp i" id="umum" hidden></div>
+<div class="gr" id="g-alat"><div class="al" role="group" aria-label="Alat yang diperlukan"><label><input type="checkbox" name="alat" value="adm"><i class="t"></i><img src="img/ikon/clipboard.webp" alt="" width="256" height="256"><b>Administrasi Guru</b><span>Presensi, jurnal, dan nilai. Semua jenjang.</span></label><label><input type="checkbox" name="alat" value="modul"><i class="t"></i><img src="img/ikon/open_book.webp" alt="" width="256" height="256"><b>Modul Ajar</b><span>Modul, Prota, dan Promes. SD sampai MA.</span></label><label><input type="checkbox" name="alat" value="soal"><i class="t"></i><img src="img/ikon/memo.webp" alt="" width="256" height="256"><b>Generator Soal</b><span>Naskah soal dan kunci. Khusus SMA.</span></label></div><p class="sl">Pilih paling sedikit satu alat.</p></div>
+<h2>Data Pendaftar</h2><p class="w1">Isian bertanda * wajib dilengkapi.</p>
 <div class="fd"><label for="nama">Nama Lengkap dan Gelar <i class="b">*</i></label><input id="nama" maxlength="80" autocomplete="name" aria-describedby="s-nama" required><p class="sl" id="s-nama">Nama belum diisi dengan benar.</p></div>
 <div class="f2"><div class="fd"><label for="sekolah">Nama Sekolah <i class="b">*</i></label><input id="sekolah" maxlength="100" autocomplete="organization" aria-describedby="s-sekolah" required><p class="sl" id="s-sekolah">Nama sekolah belum diisi.</p></div>
 <div class="fd"><label for="kota">Kabupaten/Kota <i class="b">*</i></label><input id="kota" maxlength="60" autocomplete="address-level2" aria-describedby="s-kota" required><p class="sl" id="s-kota">Kabupaten/kota belum diisi.</p></div></div>
-<div class="fd"><label for="wa">Nomor WhatsApp Aktif <i class="b">*</i></label><input id="wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="k-wa s-wa" required><small id="k-wa">Kode pemakaian akan dikirimkan ke nomor ini. Contoh: 0812 3456 7890.</small><p class="sl" id="s-wa">Nomor belum benar. Masukkan nomor HP yang diawali 08.</p></div>
+<div class="fd"><label for="wa">Nomor WhatsApp Aktif <i class="b">*</i></label><input id="wa" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="k-wa s-wa" required><small id="k-wa">Pemberitahuan akan dikirimkan ke nomor ini. Contoh: 0812 3456 7890.</small><p class="sl" id="s-wa">Nomor belum benar. Masukkan nomor HP yang diawali 08.</p></div>
+<div id="ajar" hidden><h2>Data Mengajar</h2><p class="w1">Diperlukan untuk <span id="untuk"></span>.</p>
+<div class="fd" id="g-nip"><label for="nip">NIP <i class="b">*</i></label><input id="nip" inputmode="numeric" maxlength="24" autocomplete="off" aria-describedby="t-nip s-nip"><small id="t-nip">NIP digunakan untuk masuk. Tulis 18 angka.</small><p class="sl" id="s-nip">NIP harus 18 angka.</p></div>
+<label class="cb" id="b-tanpa"><input type="checkbox" id="tanpa"><span>Saya belum memiliki NIP. Berikan nama pengguna.</span></label>
+<div class="gr" id="g-jenjang"><p class="lb">Jenjang <i class="b">*</i></p><div class="plh" role="radiogroup" aria-label="Jenjang"><label><input type="radio" name="jenjang" value="SD"><span>SD</span></label><label><input type="radio" name="jenjang" value="SMP"><span>SMP</span></label><label><input type="radio" name="jenjang" value="SMA"><span>SMA</span></label><label><input type="radio" name="jenjang" value="MI"><span>MI</span></label><label><input type="radio" name="jenjang" value="MTs"><span>MTs</span></label><label><input type="radio" name="jenjang" value="MA"><span>MA</span></label></div><p class="sl">Jenjang belum dipilih.</p><div class="sp i" id="n-soal" hidden><b>Generator Soal Khusus SMA</b><span></span></div></div>
+<div id="lanjut" hidden><div class="gr" id="g-mapel"><p class="lb">Mata Pelajaran <i class="b">*</i></p><label class="cb" id="b-gk"><input type="checkbox" id="gk"><span>Guru Kelas (Semua Mata Pelajaran)</span></label><div class="mpl" id="mpl" role="group" aria-label="Mata pelajaran" tabindex="0"></div><p class="sl">Mata pelajaran belum dipilih.</p></div>
+<div class="gr" id="g-kelas"><p class="lb">Kelas yang Diajar <i class="b">*</i></p><div class="plh" id="kls" role="group" aria-label="Kelas yang diajar"></div><p class="sl">Kelas belum dipilih.</p></div></div></div>
 <div class="jb" aria-hidden="true"><label>Situs<input id="situs" tabindex="-1" autocomplete="off"></label></div>
 <div class="ck"><input id="setuju" type="checkbox" aria-describedby="s-setuju"><label for="setuju">Saya telah membaca dan menyetujui <a href="syarat.html#syarat" target="_blank" rel="noopener">Syarat Pakai</a> serta <a href="syarat.html#privasi" target="_blank" rel="noopener">Kebijakan Privasi</a>.</label><p class="sl" id="s-setuju">Persetujuan diperlukan untuk melanjutkan.</p></div>
 <button class="tb" id="kirim">Kirim Pendaftaran</button></form>
@@ -24,27 +32,46 @@
 // Alamat Apps Script. Kosong = pendaftaran belum dibuka.
 const ALAMAT = 'https://script.google.com/macros/s/AKfycbz_7EK42X67l-Z8qK-kav2fqa71uY0KlA0PXM5VaWxUA8no3AnAEw1pMo14LOyebJgpYA/exec';
 const $ = id => document.getElementById(id), f = $('f'), hasil = $('hasil'), mulai = Date.now();
+const MAPEL = {"SD":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","IPAS","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya","Coding dan Kecerdasan Artifisial"],"SMP":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya dan Kewirausahaan","Informatika","Bahasa Daerah"],"SMA":["Pendidikan Agama dan Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Bahasa Inggris","Matematika","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Sejarah","Ekonomi","Sosiologi","Geografi","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Prakarya dan Kewirausahaan"],"MI":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam dan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Seni Budaya","Koding dan Kecerdasan Artifisial"],"MTs":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial"],"MA":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Al-Qur'an Hadis (Tafsir)","Al-Qur'an Hadis (Hadis)","Ilmu Kalam","Akhlak Tasawuf","Fikih (MAPK)","Bahasa Arab (MAPK)","Ilmu Tafsir","Ilmu Hadis","Ushul Fikih","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Sejarah","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Geografi","Sejarah Tingkat Lanjut","Sosiologi","Ekonomi","Antropologi","Bahasa Indonesia Tingkat Lanjut","Bahasa Inggris Tingkat Lanjut","Bahasa Jepang","Bahasa Jerman","Bahasa Korea","Bahasa Mandarin","Bahasa Prancis","Prakarya dan Kewirausahaan"]}, KELAS = {"SD":["I","II","III","IV","V","VI"],"SMP":["VII","VIII","IX"],"SMA":["X","XI","XII"],"MI":["I","II","III","IV","V","VI"],"MTs":["VII","VIII","IX"],"MA":["X","XI","XII"]}, NAMA = { adm: 'Administrasi Guru', modul: 'Modul Ajar', soal: 'Generator Soal' };
 let wa = '', sibuk = false;
+const semua = n => [...f.querySelectorAll('[name="' + n + '"]:checked')].map(x => x.value), jenjang = () => semua('jenjang')[0] || '';
+const ajar = () => semua('alat').some(x => x !== 'adm');
+// Generator Soal hanya untuk SMA; pada jenjang lain pilihan itu tidak ikut dikirim.
+const alat = () => semua('alat').filter(x => x !== 'soal' || !jenjang() || jenjang() === 'SMA');
 const angka = s => { let n = s.replace(/\D/g, ''); if (n[0] === '0') n = '62' + n.slice(1); else if (n[0] === '8') n = '62' + n; return /^628\d{8,11}$/.test(n) ? n : ''; };
-const periksa = { nama: () => $('nama').value.trim().length >= 3, sekolah: () => $('sekolah').value.trim().length >= 3, kota: () => $('kota').value.trim().length >= 3, wa: () => !!angka($('wa').value), setuju: () => $('setuju').checked };
-function tandai(id) { const ok = periksa[id](); $(id).parentNode.classList.toggle('er', !ok); $(id).setAttribute('aria-invalid', String(!ok)); return ok; }
-Object.keys(periksa).forEach(id => { $(id).addEventListener('change', () => { if ($(id).value || id === 'setuju') tandai(id); }); $(id).addEventListener('input', () => { if ($(id).parentNode.classList.contains('er')) tandai(id); }); });
+const periksa = { 'g-alat': () => semua('alat').length > 0, nama: () => $('nama').value.trim().length >= 3, sekolah: () => $('sekolah').value.trim().length >= 3, kota: () => $('kota').value.trim().length >= 3, wa: () => !!angka($('wa').value),
+  'g-nip': () => !ajar() || $('tanpa').checked || $('nip').value.replace(/\D/g, '').length === 18, 'g-jenjang': () => !ajar() || (!!jenjang() && alat().length > 0),
+  'g-mapel': () => !ajar() || !jenjang() || $('gk').checked || semua('mapel').length > 0, 'g-kelas': () => !ajar() || !jenjang() || semua('kelas').length > 0, setuju: () => $('setuju').checked };
+const grup = id => id.startsWith('g-');
+function tandai(id) { const ok = periksa[id](); (grup(id) ? $(id) : $(id).parentNode).classList.toggle('er', !ok); if (!grup(id)) $(id).setAttribute('aria-invalid', String(!ok)); return ok; }
+function pilihan(n, isi) { return isi.map(x => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.name = n; c.value = x; l.append(c, el('span', x)); return l; }); }
+function gantiJenjang() { const j = jenjang(), dasar = j === 'SD' || j === 'MI'; $('lanjut').hidden = !j; $('gk').checked = false; $('b-gk').hidden = !dasar; $('mpl').replaceChildren(...pilihan('mapel', MAPEL[j])); $('kls').replaceChildren(...pilihan('kelas', KELAS[j])); ['g-mapel', 'g-kelas'].forEach(x => $(x).classList.remove('er')); }
+function atur() {
+  const a = semua('alat').filter(x => x !== 'adm'), lain = a.includes('soal') && jenjang() && jenjang() !== 'SMA';
+  $('ajar').hidden = !a.length; $('untuk').textContent = a.map(x => NAMA[x]).join(' dan '); $('n-soal').hidden = !lain; $('mpl').hidden = $('gk').checked;
+  $('n-soal').lastChild.textContent = alat().length ? 'Untuk jenjang lain, alat ini belum tersedia. Pilihan lainnya tetap diproses.' : 'Untuk jenjang lain, alat ini belum tersedia. Silakan pilih alat lain.';
+  $('nip').disabled = $('tanpa').checked; if ($('tanpa').checked) $('nip').value = '';
+}
+f.addEventListener('change', e => { if (e.target.name === 'jenjang') gantiJenjang(); atur(); ['g-alat', 'g-nip', 'g-jenjang', 'g-mapel', 'g-kelas'].forEach(id => { if ($(id).classList.contains('er')) tandai(id); }); });
+$('nip').addEventListener('input', () => { if ($('g-nip').classList.contains('er')) tandai('g-nip'); });
+Object.keys(periksa).filter(id => !grup(id)).forEach(id => { $(id).addEventListener('change', () => { if ($(id).value || id === 'setuju') tandai(id); }); $(id).addEventListener('input', () => { if ($(id).parentNode.classList.contains('er')) tandai(id); }); });
 function umum(judul, isi) { const u = $('umum'); u.replaceChildren(el('b', judul), document.createTextNode(isi)); u.hidden = false; u.scrollIntoView({ block: 'center' }); }
 function el(t, teks, kelas) { const e = document.createElement(t); if (teks) e.textContent = teks; if (kelas) e.className = kelas; return e; }
 function tautan(teks, ke, kelas) { const a = el('a', teks, 'tb ' + (kelas || '')); a.href = ke; return a; }
 function tampil(isi) { f.hidden = true; hasil.replaceChildren(...isi); hasil.hidden = false; const h = hasil.querySelector('h2'); h.tabIndex = -1; h.focus(); }
 function kotak(judul, isi, kelas) { const d = el('div', '', 'sp ' + (kelas || '')); d.append(el('b', judul), document.createTextNode(isi)); return d; }
-function diterima(nomor) {
+function diterima(j) {
   const dl = el('dl'), n = angka($('wa').value);
-  [['Nomor', nomor], ['Nama', $('nama').value.trim()], ['Sekolah', $('sekolah').value.trim()], ['WhatsApp', '0' + n.slice(2, 5) + ' **** ' + n.slice(-4)], ['Status', 'Menunggu verifikasi']].forEach(([a, b]) => dl.append(el('dt', a), el('dd', b)));
-  tampil([el('h2', 'Pendaftaran Diterima'), el('p', 'Data Anda sedang menunggu verifikasi.', 'p'), dl, kotak('Langkah Selanjutnya', 'Kode pemakaian akan dikirimkan melalui WhatsApp. Anda tidak perlu mendaftar kembali.'), tautan('Lihat Demo Aplikasi', 'demo/index.html', 'g')]);
+  [['Nomor', j.nomor], ['Nama', $('nama').value.trim()], ['Sekolah', $('sekolah').value.trim()], ['WhatsApp', '0' + n.slice(2, 5) + ' **** ' + n.slice(-4)], ['Alat', (j.alat || []).join(', ')], ['Status', 'Menunggu verifikasi']].filter(x => x[1]).forEach(([a, b]) => dl.append(el('dt', a), el('dd', b)));
+  tampil([el('h2', 'Pendaftaran Diterima'), el('p', 'Data Anda sedang menunggu verifikasi.', 'p'), dl, ...(j.sudah && j.sudah.length ? [kotak('Sudah Pernah Didaftarkan', j.sudah.join(', ') + ' sudah tercatat dengan nomor ini, sehingga tidak dicatat lagi.', 'i')] : []),
+    kotak('Langkah Selanjutnya', 'Cara menggunakan setiap alat akan dikirimkan melalui WhatsApp. Anda tidak perlu mendaftar kembali.'), tautan('Kembali ke Beranda', 'index.html', 'g')]);
 }
 function terdaftar() {
-  const isi = [el('h2', 'Pendaftaran Tidak Dapat Dikirim'), kotak('Nomor WhatsApp Sudah Terdaftar', 'Setiap nomor hanya dapat didaftarkan satu kali. Silakan menunggu kode yang dikirimkan melalui WhatsApp.', 'i'), el('p', 'Bila Anda belum menerima kode atau terdapat kesalahan data, silakan hubungi pengelola.', 'p')];
-  if (wa) isi.push(tautan('Hubungi Pengelola', 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo, saya ingin menanyakan pendaftaran Administrasi Guru Digital.')));
+  const isi = [el('h2', 'Pendaftaran Tidak Dapat Dikirim'), kotak('Sudah Pernah Didaftarkan', 'Alat yang Anda pilih sudah terdaftar dengan nomor WhatsApp ini. Silakan menunggu pemberitahuan melalui WhatsApp.', 'i'), el('p', 'Bila Anda belum menerima pemberitahuan atau terdapat kesalahan data, silakan hubungi pengelola.', 'p')];
+  if (wa) isi.push(tautan('Hubungi Pengelola', 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo, saya ingin menanyakan pendaftaran di Diqeast Education.')));
   isi.push(tautan('Kembali ke Beranda', 'index.html', 'g')); tampil(isi);
 }
-function tutup() { f.querySelectorAll('input').forEach(x => { x.disabled = true; }); $('kirim').disabled = true; $('kirim').textContent = 'Pendaftaran Belum Dibuka'; const p = $('petunjuk'); p.classList.add('i'); p.replaceChildren(el('b', 'Pendaftaran Belum Dibuka'), document.createTextNode('Silakan kembali beberapa waktu lagi.')); } // tulisan berganti di tempat, supaya isian tidak bergeser
+function tutup() { f.querySelectorAll('input').forEach(x => { x.disabled = true; }); $('kirim').disabled = true; $('kirim').textContent = 'Pendaftaran Belum Dibuka'; const p = $('petunjuk'); p.classList.add('i'); p.replaceChildren(el('b', 'Pendaftaran Belum Dibuka'), document.createTextNode('Silakan kembali lain waktu.')); } // tulisan berganti di tempat, supaya isian tidak bergeser
 async function tanya(isi) {
   const batal = new AbortController(), t = setTimeout(() => batal.abort(), 40000);
   try { return await (await fetch(ALAMAT, isi ? { method: 'POST', body: JSON.stringify(isi), signal: batal.signal } : { signal: batal.signal })).json(); } finally { clearTimeout(t); }
@@ -54,21 +81,25 @@ f.addEventListener('submit', async e => {
   if (sibuk) return;
   $('umum').hidden = true;
   const salah = Object.keys(periksa).filter(id => !tandai(id));
-  if (salah.length) { $(salah[0]).focus(); return; }
+  if (salah.length) { const x = grup(salah[0]) ? $(salah[0]).querySelector('input') : $(salah[0]); x.focus({ preventScroll: true }); (grup(salah[0]) ? $(salah[0]) : x.parentNode).scrollIntoView({ block: 'center' }); return; }
   sibuk = true; $('kirim').disabled = true; $('kirim').textContent = 'Mengirim...';
   let sebab = '';
   try {
-    const j = await tanya({ aksi: 'daftar', nama: $('nama').value, sekolah: $('sekolah').value, kota: $('kota').value, wa: $('wa').value, setuju: true, situs: $('situs').value, lama: Math.round((Date.now() - mulai) / 1000) });
-    if (j.ok) return diterima(j.nomor);
-    sebab = j.sebab;
+    const j = await tanya({ aksi: 'daftar', nama: $('nama').value, sekolah: $('sekolah').value, kota: $('kota').value, wa: $('wa').value, setuju: true, alat: alat(), ...(ajar() ? { jenjang: jenjang(), nip: $('nip').value, tanpaNip: $('tanpa').checked, guruKelas: $('gk').checked, mapel: semua('mapel'), kelas: semua('kelas') } : {}), situs: $('situs').value, lama: Math.round((Date.now() - mulai) / 1000) });
+    if (j.ok && j.nomor !== 'REG-0000') return diterima(j);
+    sebab = j.ok ? 'ulang' : j.sebab;
   } catch (x) { sebab = 'internet'; }
   if (sebab === 'terdaftar') return terdaftar();
   sibuk = false; $('kirim').disabled = false; $('kirim').textContent = 'Kirim Pendaftaran';
-  if (sebab === 'tutup') { tutup(); $('petunjuk').scrollIntoView({ block: 'center' }); }
+  if (sebab === 'ulang') { $('situs').value = ''; umum('Pendaftaran Belum Tercatat', 'Silakan tekan Kirim Pendaftaran sekali lagi.'); }
+  else if (sebab === 'tutup') { tutup(); $('petunjuk').scrollIntoView({ block: 'center' }); }
   else if (sebab === 'penuh') umum('Pendaftaran Sedang Ramai', 'Batas pendaftaran untuk saat ini sudah tercapai. Silakan coba beberapa jam lagi.');
   else if (sebab === 'isian') umum('Data Belum Lengkap', 'Silakan periksa kembali isian Anda.');
   else umum('Jawaban Belum Diterima', 'Periksa koneksi internet Anda, lalu silakan kirim kembali.');
 });
+// Tautan dari halaman alat, misalnya daftar.html#modul, langsung mencentang alatnya.
+const awal = f.querySelector('[name="alat"][value="' + location.hash.slice(1).replace(/\W/g, '') + '"]'); if (awal) awal.checked = true;
+atur();
 if (!ALAMAT || PORTAL.pendaftaran !== 'buka') tutup(); else tanya().then(j => { wa = j.wa || ''; if (j.buka === false) tutup(); }).catch(() => {});
 </script>
 </body></html>

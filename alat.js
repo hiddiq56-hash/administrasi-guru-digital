@@ -10,7 +10,7 @@
 window.PORTAL = {
 
   pendaftaran: 'buka',
-  formulir: 'adm',
+  formulir: 'semua',
 
   peran: [
     { id: 'guru',      nama: 'Guru',              ikon: 'graduation_cap', ket: 'Lebih banyak waktu untuk siswa, lebih sedikit untuk berkas.' },
