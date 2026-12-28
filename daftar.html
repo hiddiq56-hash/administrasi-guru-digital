@@ -33,7 +33,7 @@
 const ALAMAT = 'https://script.google.com/macros/s/AKfycbz_7EK42X67l-Z8qK-kav2fqa71uY0KlA0PXM5VaWxUA8no3AnAEw1pMo14LOyebJgpYA/exec';
 const $ = id => document.getElementById(id), f = $('f'), hasil = $('hasil'), mulai = Date.now();
 const MAPEL = {"SD":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","IPAS","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya","Coding dan Kecerdasan Artifisial"],"SMP":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya dan Kewirausahaan","Informatika","Bahasa Daerah"],"SMA":["Pendidikan Agama dan Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Bahasa Inggris","Matematika","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Sejarah","Ekonomi","Sosiologi","Geografi","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Prakarya dan Kewirausahaan"],"MI":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam dan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Seni Budaya","Koding dan Kecerdasan Artifisial"],"MTs":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial"],"MA":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Al-Qur'an Hadis (Tafsir)","Al-Qur'an Hadis (Hadis)","Ilmu Kalam","Akhlak Tasawuf","Fikih (MAPK)","Bahasa Arab (MAPK)","Ilmu Tafsir","Ilmu Hadis","Ushul Fikih","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Sejarah","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Geografi","Sejarah Tingkat Lanjut","Sosiologi","Ekonomi","Antropologi","Bahasa Indonesia Tingkat Lanjut","Bahasa Inggris Tingkat Lanjut","Bahasa Jepang","Bahasa Jerman","Bahasa Korea","Bahasa Mandarin","Bahasa Prancis","Prakarya dan Kewirausahaan"]}, KELAS = {"SD":["I","II","III","IV","V","VI"],"SMP":["VII","VIII","IX"],"SMA":["X","XI","XII"],"MI":["I","II","III","IV","V","VI"],"MTs":["VII","VIII","IX"],"MA":["X","XI","XII"]}, NAMA = { adm: 'Administrasi Guru', modul: 'Modul Ajar', soal: 'Generator Soal' };
-let wa = '', sibuk = false;
+let sibuk = false;
 const semua = n => [...f.querySelectorAll('[name="' + n + '"]:checked')].map(x => x.value), jenjang = () => semua('jenjang')[0] || '';
 const ajar = () => semua('alat').some(x => x !== 'adm');
 // Generator Soal hanya untuk SMA; pada jenjang lain pilihan itu tidak ikut dikirim.
@@ -60,21 +60,23 @@ function el(t, teks, kelas) { const e = document.createElement(t); if (teks) e.t
 function tautan(teks, ke, kelas) { const a = el('a', teks, 'tb ' + (kelas || '')); a.href = ke; return a; }
 function tampil(isi) { f.hidden = true; hasil.replaceChildren(...isi); hasil.hidden = false; const h = hasil.querySelector('h2'); h.tabIndex = -1; h.focus(); }
 function kotak(judul, isi, kelas) { const d = el('div', '', 'sp ' + (kelas || '')); d.append(el('b', judul), document.createTextNode(isi)); return d; }
+// Nomor pengelola hanya dikirim server sesudah guru terdaftar. Bila kosong, tombolnya tidak ditampilkan.
+function hubungi(wa, isi) { if (!wa) return []; const a = tautan('Hubungi Kami melalui WhatsApp', 'https://wa.me/' + wa + '?text=' + encodeURIComponent(isi)); a.target = '_blank'; a.rel = 'noopener'; return [a]; }
 function diterima(j) {
   const dl = el('dl'), n = angka($('wa').value);
   [['Nomor', j.nomor], ['Nama', $('nama').value.trim()], ['Sekolah', $('sekolah').value.trim()], ['WhatsApp', '0' + n.slice(2, 5) + ' **** ' + n.slice(-4)], ['Alat', (j.alat || []).join(', ')], ['Status', 'Menunggu verifikasi']].filter(x => x[1]).forEach(([a, b]) => dl.append(el('dt', a), el('dd', b)));
   tampil([el('h2', 'Pendaftaran Diterima'), el('p', 'Data Anda sedang menunggu verifikasi.', 'p'), dl, ...(j.sudah && j.sudah.length ? [kotak('Sudah Pernah Didaftarkan', j.sudah.join(', ') + ' sudah tercatat dengan nomor ini, sehingga tidak dicatat lagi.', 'i')] : []),
-    kotak('Langkah Selanjutnya', 'Cara menggunakan setiap alat akan dikirimkan melalui WhatsApp. Anda tidak perlu mendaftar kembali.'), tautan('Kembali ke Beranda', 'index.html', 'g')]);
+    kotak('Langkah Selanjutnya', 'Cara menggunakan setiap alat akan dikirimkan melalui WhatsApp. Anda tidak perlu mendaftar kembali.'),
+    ...hubungi(j.wa, 'Halo Diqeast Education, saya sudah mendaftar dengan nomor *' + j.nomor + '* atas nama *' + $('nama').value.trim() + '* untuk *' + (j.alat || []).map(x => x === NAMA.modul ? x + ' ' + jenjang() : x).join(', ') + '*. Mohon informasi selanjutnya.'), tautan('Kembali ke Beranda', 'index.html', 'g')]);
 }
-function terdaftar() {
-  const isi = [el('h2', 'Pendaftaran Tidak Dapat Dikirim'), kotak('Sudah Pernah Didaftarkan', 'Alat yang Anda pilih sudah terdaftar dengan nomor WhatsApp ini. Silakan menunggu pemberitahuan melalui WhatsApp.', 'i'), el('p', 'Bila Anda belum menerima pemberitahuan atau terdapat kesalahan data, silakan hubungi pengelola.', 'p')];
-  if (wa) isi.push(tautan('Hubungi Pengelola', 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo, saya ingin menanyakan pendaftaran di Diqeast Education.')));
-  isi.push(tautan('Kembali ke Beranda', 'index.html', 'g')); tampil(isi);
+function terdaftar(wa) {
+  const isi = [el('h2', 'Pendaftaran Tidak Dapat Dikirim'), kotak('Sudah Pernah Didaftarkan', 'Alat yang Anda pilih sudah terdaftar dengan nomor WhatsApp ini. Silakan menunggu pemberitahuan melalui WhatsApp.', 'i'), el('p', 'Bila Anda belum menerima pemberitahuan atau terdapat kesalahan data, silakan hubungi kami.', 'p')];
+  isi.push(...hubungi(wa, 'Halo Diqeast Education, saya ' + $('nama').value.trim() + ' ingin menanyakan pendaftaran saya.'), tautan('Kembali ke Beranda', 'index.html', 'g')); tampil(isi);
 }
 function tutup() { f.querySelectorAll('input').forEach(x => { x.disabled = true; }); $('kirim').disabled = true; $('kirim').textContent = 'Pendaftaran Belum Dibuka'; const p = $('petunjuk'); p.classList.add('i'); p.replaceChildren(el('b', 'Pendaftaran Belum Dibuka'), document.createTextNode('Silakan kembali lain waktu.')); } // tulisan berganti di tempat, supaya isian tidak bergeser
 async function tanya(isi) {
   const batal = new AbortController(), t = setTimeout(() => batal.abort(), 40000);
-  try { return await (await fetch(ALAMAT, isi ? { method: 'POST', body: JSON.stringify(isi), signal: batal.signal } : { signal: batal.signal })).json(); } finally { clearTimeout(t); }
+  try { return await (await fetch(ALAMAT + (isi ? '' : '?dari=web'), isi ? { method: 'POST', body: JSON.stringify(isi), signal: batal.signal } : { signal: batal.signal })).json(); } finally { clearTimeout(t); }
 }
 f.addEventListener('submit', async e => {
   e.preventDefault();
@@ -83,13 +85,13 @@ f.addEventListener('submit', async e => {
   const salah = Object.keys(periksa).filter(id => !tandai(id));
   if (salah.length) { const x = grup(salah[0]) ? $(salah[0]).querySelector('input') : $(salah[0]); x.focus({ preventScroll: true }); (grup(salah[0]) ? $(salah[0]) : x.parentNode).scrollIntoView({ block: 'center' }); return; }
   sibuk = true; $('kirim').disabled = true; $('kirim').textContent = 'Mengirim...';
-  let sebab = '';
+  let sebab = '', nomor = '';
   try {
     const j = await tanya({ aksi: 'daftar', nama: $('nama').value, sekolah: $('sekolah').value, kota: $('kota').value, wa: $('wa').value, setuju: true, alat: alat(), ...(ajar() ? { jenjang: jenjang(), nip: $('nip').value, tanpaNip: $('tanpa').checked, guruKelas: $('gk').checked, mapel: semua('mapel'), kelas: semua('kelas') } : {}), situs: $('situs').value, lama: Math.round((Date.now() - mulai) / 1000) });
     if (j.ok && j.nomor !== 'REG-0000') return diterima(j);
-    sebab = j.ok ? 'ulang' : j.sebab;
+    sebab = j.ok ? 'ulang' : j.sebab; nomor = j.wa || '';
   } catch (x) { sebab = 'internet'; }
-  if (sebab === 'terdaftar') return terdaftar();
+  if (sebab === 'terdaftar') return terdaftar(nomor);
   sibuk = false; $('kirim').disabled = false; $('kirim').textContent = 'Kirim Pendaftaran';
   if (sebab === 'ulang') { $('situs').value = ''; umum('Pendaftaran Belum Tercatat', 'Silakan tekan Kirim Pendaftaran sekali lagi.'); }
   else if (sebab === 'tutup') { tutup(); $('petunjuk').scrollIntoView({ block: 'center' }); }
@@ -100,6 +102,6 @@ f.addEventListener('submit', async e => {
 // Tautan dari halaman alat, misalnya daftar.html#modul, langsung mencentang alatnya.
 const awal = f.querySelector('[name="alat"][value="' + location.hash.slice(1).replace(/\W/g, '') + '"]'); if (awal) awal.checked = true;
 atur();
-if (!ALAMAT || PORTAL.pendaftaran !== 'buka') tutup(); else tanya().then(j => { wa = j.wa || ''; if (j.buka === false) tutup(); }).catch(() => {});
+if (!ALAMAT || PORTAL.pendaftaran !== 'buka') tutup(); else tanya().then(j => { if (j.buka === false) tutup(); }).catch(() => {});
 </script>
 </body></html>
