@@ -37,7 +37,7 @@ window.PORTAL = {
       ket: 'Soal SMA, kunci, dan kisi-kisi siap. Anda tinggal memeriksa.',
       bisa: ['Naskah Soal dan Paket B', 'Kunci dan Pembahasan', 'Kisi-Kisi dan Kartu Soal', 'Lembar Jawaban'],
       jenjang: 'Khusus SMA',
-      perangkat: 'HP dan Laptop', internet: 'Diperlukan', hasil: 'Word',
+      perangkat: 'Disarankan Laptop', internet: 'Diperlukan', hasil: 'Word',
       buka: 'buka-soal.html', cari: 'ujian asas asts ulangan bank soal sma'
     },
     {
@@ -52,7 +52,7 @@ window.PORTAL = {
       peran: ['guru', 'kurikulum'],
       ket: 'Dari satu materi menjadi modul ajar lengkap dalam Word.',
       bisa: ['LKPD, Asesmen, dan Rubrik', 'Prota, Promes, dan Kalender', 'Enam Jenjang, SD sampai MA'],
-      perangkat: 'HP dan Laptop', internet: 'Diperlukan', hasil: 'Word',
+      perangkat: 'Disarankan Laptop', internet: 'Diperlukan', hasil: 'Word',
       utama: 'laptop', halaman: 'modul-ajar.html', cari: 'rpp atp cp tp kbc madrasah merdeka prota promes kalender'
     },
     {
