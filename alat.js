@@ -3,12 +3,14 @@
    Menambah alat   : salin satu blok { ... } di bagian "alat", ganti isinya, simpan.
    Menambah peran  : tambah satu baris di bagian "peran", lalu tulis id-nya pada alat yang sesuai.
    pendaftaran     : "tutup" mematikan semua tombol Daftar di website; "buka" menyalakannya. Sesudah diganti: node situs-buat.js.
+   formulir        : "adm" = hanya Administrasi Guru; "semua" = satu formulir untuk semua alat (baru boleh sesudah servernya dipasang).
    status "siap"   : tombol Buka muncul dan memakai alamat di "buka".
    status "nanti"  : tertulis Sedang Disiapkan, halaman keterangannya tetap dapat dibaca.
    ikon            : nama berkas di img/ikon (tanpa .webp).   latar : warna muda di belakang ikon. */
 window.PORTAL = {
 
-  pendaftaran: 'tutup',
+  pendaftaran: 'buka',
+  formulir: 'adm',
 
   peran: [
     { id: 'guru',      nama: 'Guru',              ikon: 'graduation_cap', ket: 'Lebih banyak waktu untuk siswa, lebih sedikit untuk berkas.' },
