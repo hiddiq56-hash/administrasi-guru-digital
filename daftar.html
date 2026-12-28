@@ -35,7 +35,7 @@ const $ = id => document.getElementById(id), f = $('f'), hasil = $('hasil'), mul
 const MAPEL = {"SD":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","IPAS","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya","Coding dan Kecerdasan Artifisial"],"SMP":["Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Agama dan Budi Pekerti","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Prakarya dan Kewirausahaan","Informatika","Bahasa Daerah"],"SMA":["Pendidikan Agama dan Budi Pekerti","Pendidikan Pancasila","Bahasa Indonesia","Bahasa Inggris","Matematika","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Sejarah","Ekonomi","Sosiologi","Geografi","Seni Budaya","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Prakarya dan Kewirausahaan"],"MI":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam dan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Seni Budaya","Koding dan Kecerdasan Artifisial"],"MTs":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial"],"MA":["Al-Qur'an Hadis","Akidah Akhlak","Fikih","Sejarah Kebudayaan Islam","Bahasa Arab","Al-Qur'an Hadis (Tafsir)","Al-Qur'an Hadis (Hadis)","Ilmu Kalam","Akhlak Tasawuf","Fikih (MAPK)","Bahasa Arab (MAPK)","Ilmu Tafsir","Ilmu Hadis","Ushul Fikih","Pendidikan Pancasila","Bahasa Indonesia","Matematika","Bahasa Inggris","Pendidikan Jasmani, Olahraga, dan Kesehatan","Informatika","Ilmu Pengetahuan Alam","Ilmu Pengetahuan Sosial","Sejarah","Seni Budaya","Prakarya","Koding dan Kecerdasan Artifisial","Matematika Tingkat Lanjut","Fisika","Kimia","Biologi","Geografi","Sejarah Tingkat Lanjut","Sosiologi","Ekonomi","Antropologi","Bahasa Indonesia Tingkat Lanjut","Bahasa Inggris Tingkat Lanjut","Bahasa Jepang","Bahasa Jerman","Bahasa Korea","Bahasa Mandarin","Bahasa Prancis","Prakarya dan Kewirausahaan"]}, KELAS = {"SD":["I","II","III","IV","V","VI"],"SMP":["VII","VIII","IX"],"SMA":["X","XI","XII"],"MI":["I","II","III","IV","V","VI"],"MTs":["VII","VIII","IX"],"MA":["X","XI","XII"]}, NAMA = { adm: 'Administrasi Guru', modul: 'Modul Ajar', soal: 'Generator Soal' };
 let sibuk = false;
 const semua = n => [...f.querySelectorAll('[name="' + n + '"]:checked')].map(x => x.value), jenjang = () => semua('jenjang')[0] || '';
-const ajar = () => semua('alat').some(x => x !== 'adm');
+const mengajar = x => x === 'modul' || x === 'soal', ajar = () => semua('alat').some(mengajar);
 // Generator Soal hanya untuk SMA; pada jenjang lain pilihan itu tidak ikut dikirim.
 const alat = () => semua('alat').filter(x => x !== 'soal' || !jenjang() || jenjang() === 'SMA');
 const angka = s => { let n = s.replace(/\D/g, ''); if (n[0] === '0') n = '62' + n.slice(1); else if (n[0] === '8') n = '62' + n; return /^628\d{8,11}$/.test(n) ? n : ''; };
@@ -47,7 +47,7 @@ function tandai(id) { const ok = periksa[id](); (grup(id) ? $(id) : $(id).parent
 function pilihan(n, isi) { return isi.map(x => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.name = n; c.value = x; l.append(c, el('span', x)); return l; }); }
 function gantiJenjang() { const j = jenjang(), dasar = j === 'SD' || j === 'MI'; $('lanjut').hidden = !j; $('gk').checked = false; $('b-gk').hidden = !dasar; $('mpl').replaceChildren(...pilihan('mapel', MAPEL[j])); $('kls').replaceChildren(...pilihan('kelas', KELAS[j])); ['g-mapel', 'g-kelas'].forEach(x => $(x).classList.remove('er')); }
 function atur() {
-  const a = semua('alat').filter(x => x !== 'adm'), lain = a.includes('soal') && jenjang() && jenjang() !== 'SMA';
+  const a = semua('alat').filter(mengajar), lain = a.includes('soal') && jenjang() && jenjang() !== 'SMA';
   $('ajar').hidden = !a.length; $('untuk').textContent = a.map(x => NAMA[x]).join(' dan '); $('n-soal').hidden = !lain; $('mpl').hidden = $('gk').checked;
   $('n-soal').lastChild.textContent = alat().length ? 'Untuk jenjang lain, alat ini belum tersedia. Pilihan lainnya tetap diproses.' : 'Untuk jenjang lain, alat ini belum tersedia. Silakan pilih alat lain.';
   $('nip').disabled = $('tanpa').checked; if ($('tanpa').checked) $('nip').value = '';
@@ -67,7 +67,7 @@ function diterima(j) {
   [['Nomor', j.nomor], ['Nama', $('nama').value.trim()], ['Sekolah', $('sekolah').value.trim()], ['WhatsApp', '0' + n.slice(2, 5) + ' **** ' + n.slice(-4)], ['Alat', (j.alat || []).join(', ')], ['Status', 'Menunggu verifikasi']].filter(x => x[1]).forEach(([a, b]) => dl.append(el('dt', a), el('dd', b)));
   tampil([el('h2', 'Pendaftaran Diterima'), el('p', 'Data Anda sedang menunggu verifikasi.', 'p'), dl, ...(j.sudah && j.sudah.length ? [kotak('Sudah Pernah Didaftarkan', j.sudah.join(', ') + ' sudah tercatat dengan nomor ini, sehingga tidak dicatat lagi.', 'i')] : []),
     kotak('Langkah Selanjutnya', 'Cara menggunakan setiap alat akan dikirimkan melalui WhatsApp. Anda tidak perlu mendaftar kembali.'),
-    ...hubungi(j.wa, 'Halo Diqeast Education, saya sudah mendaftar dengan nomor *' + j.nomor + '* atas nama *' + $('nama').value.trim() + '* untuk *' + (j.alat || []).map(x => x === NAMA.modul ? x + ' ' + jenjang() : x).join(', ') + '*. Mohon informasi selanjutnya.'), tautan('Kembali ke Beranda', 'index.html', 'g')]);
+    ...hubungi(j.wa, 'Halo Diqeast Education, saya sudah mendaftar dengan nomor *' + j.nomor + '* atas nama *' + $('nama').value.trim() + '* untuk *' + (j.alat || []).map(x => x === 'Modul Ajar' ? x + ' ' + jenjang() : x).join(', ') + '*. Mohon informasi selanjutnya.'), tautan('Kembali ke Beranda', 'index.html', 'g')]);
 }
 function terdaftar(wa) {
   const isi = [el('h2', 'Pendaftaran Tidak Dapat Dikirim'), kotak('Sudah Pernah Didaftarkan', 'Alat yang Anda pilih sudah terdaftar dengan nomor WhatsApp ini. Silakan menunggu pemberitahuan melalui WhatsApp.', 'i'), el('p', 'Bila Anda belum menerima pemberitahuan atau terdapat kesalahan data, silakan hubungi kami.', 'p')];
@@ -96,12 +96,22 @@ f.addEventListener('submit', async e => {
   if (sebab === 'ulang') { $('situs').value = ''; umum('Pendaftaran Belum Tercatat', 'Silakan tekan Kirim Pendaftaran sekali lagi.'); }
   else if (sebab === 'tutup') { tutup(); $('petunjuk').scrollIntoView({ block: 'center' }); }
   else if (sebab === 'penuh') umum('Pendaftaran Sedang Ramai', 'Batas pendaftaran untuk saat ini sudah tercapai. Silakan coba beberapa jam lagi.');
+  else if (sebab === 'produk') umum('Alat Belum Tersedia', 'Salah satu alat yang Anda pilih sedang tidak tersedia. Silakan muat ulang halaman ini, lalu pilih kembali.');
   else if (sebab === 'isian') umum('Data Belum Lengkap', 'Silakan periksa kembali isian Anda.');
   else umum('Jawaban Belum Diterima', 'Periksa koneksi internet Anda, lalu silakan kirim kembali.');
 });
+// Produk yang dijual dan namanya mengikuti lembar Produk. Server lama tidak mengirim daftar ini; pilihan bawaan tetap dipakai.
+function produk(p) {
+  if (!Array.isArray(p)) return;
+  const kotak = [...f.querySelectorAll('[name="alat"]')], wadah = kotak[kotak.length - 1].closest('label');
+  kotak.forEach(x => { const ada = p.find(y => y.v === x.value), l = x.closest('label'); l.style.display = ada ? '' : 'none'; if (!ada) x.checked = false; else { NAMA[x.value] = ada.n; const t = l.querySelector('b'); if (t) t.textContent = ada.n; } });
+  let akhir = wadah;
+  p.filter(y => !kotak.some(x => x.value === y.v)).forEach(y => { const l = wadah.cloneNode(true), c = l.querySelector('input'); c.value = y.v; c.checked = false; c.removeAttribute('id'); l.style.display = ''; l.querySelector('b').textContent = y.n; l.querySelector('img').src = 'img/ikon/laptop.webp'; l.querySelectorAll('span').forEach(x => x.remove()); akhir.after(l); akhir = l; });
+  atur();
+}
 // Tautan dari halaman alat, misalnya daftar.html#modul, langsung mencentang alatnya.
 const awal = f.querySelector('[name="alat"][value="' + location.hash.slice(1).replace(/\W/g, '') + '"]'); if (awal) awal.checked = true;
 atur();
-if (!ALAMAT || PORTAL.pendaftaran !== 'buka') tutup(); else tanya().then(j => { if (j.buka === false) tutup(); }).catch(() => {});
+if (!ALAMAT || PORTAL.pendaftaran !== 'buka') tutup(); else tanya().then(j => { produk(j.produk); if (j.buka === false) tutup(); }).catch(() => {});
 </script>
 </body></html>
